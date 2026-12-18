@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sejalan: bersama menemukan tempat yang terbuka untuk semua</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%230E7490%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E8EDF2;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A;line-height:1.4}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #0E7490;outline-offset:2px}
+.shell{max-width:440px;min-height:100vh;margin:0 auto;background:#F5F7FA;box-shadow:0 0 0 1px #DCE3EA,0 10px 40px rgba(15,23,42,.08);position:relative}
+.shell.wide{max-width:760px}
+.col{display:flex;flex-direction:column}
+.row{display:flex;align-items:center}
+.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g14{gap:14px}.g16{gap:16px}
+.pad{padding:16px 20px 28px}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:16px}
+.muted{color:#475569}
+.small{font-size:12px}
+h1,h2,h3,p{margin:0}
+.hdr{display:flex;align-items:center;gap:4px;padding:14px 20px 14px 8px;background:#fff;border-bottom:1px solid #E2E8F0;position:sticky;top:0;z-index:5}
+.hdr h1{font-size:18px;font-weight:700}
+.icon-btn{width:44px;height:44px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.btn{min-height:52px;border:0;border-radius:14px;background:#0E7490;color:#fff;font-size:16px;font-weight:700;padding:0 18px;width:100%}
+.btn:hover{background:#0B6279}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.sec{background:#fff;color:#0B5A70;border:1.5px solid #0E7490}
+.btn.out{background:#fff;color:#334155;border:1.5px solid #94A3B8}
+.btn.sm{min-height:44px;font-size:14px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.field input,.field textarea,.field select{min-height:48px;border:1px solid #94A3B8;border-radius:12px;padding:0 14px;font-size:15px;background:#fff;width:100%}
+.field textarea{padding:12px;min-height:90px;resize:vertical;font-size:14px}
+.seg{display:flex;padding:4px;gap:4px;background:#E6EBF1;border-radius:14px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:#475569;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:#0F172A;font-weight:700;box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{flex:0 0 auto;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid #CBD5E1;background:#fff;color:#334155;font-size:13px;font-weight:600}
+.chip[aria-pressed=true]{background:#0E7490;border-color:#0E7490;color:#fff;font-weight:700}
+.chip.lg{min-height:40px;border-radius:20px}
+.pill{display:inline-block;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.g{background:#DCFCE7;color:#14532D}.pill.a{background:#FEF3C7;color:#78350F}.pill.r{background:#FEE2E2;color:#7F1D1D}.pill.n{background:#F1F5F9;color:#334155}.pill.b{background:#E0F2F7;color:#0B5A70}
+.role{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:72px;padding:14px;border-radius:14px;border:1px solid #CBD5E1;background:#fff;text-align:left}
+.role[aria-pressed=true]{border:2px solid #0E7490;background:#ECFEFF}
+.dot{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid #94A3B8;background:#fff;margin-top:1px}
+.role[aria-pressed=true] .dot{border:6px solid #0E7490}
+.place{display:flex;gap:12px;padding:12px;background:#fff;border:1px solid #E2E8F0;border-radius:18px;text-align:left;width:100%}
+.place:hover{border-color:#0E7490;box-shadow:0 2px 10px rgba(14,116,144,.12)}
+.thumb{flex:0 0 76px;width:76px;height:76px;border-radius:12px;background:#DDE3EA;display:flex;align-items:center;justify-content:center;position:relative}
+.rank{position:absolute;top:-6px;left:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#0F172A;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.thumb .im{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:12px;overflow:hidden}
+.bar{height:8px;border-radius:4px;background:#E2E8F0}.bar>div{height:8px;border-radius:4px}
+.opt{flex:1;min-height:44px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#334155;font-size:12.5px;font-weight:600;padding:0 2px}
+.opt[aria-pressed=true]{background:#0E7490;border-color:#0E7490;color:#fff;font-weight:700}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:#fff;border:1px solid #E2E8F0;text-align:center}
+.badge.on{border-color:#A5E3EE}
+.bcircle{width:52px;height:52px;border-radius:50%;background:#E6EBF1;display:flex;align-items:center;justify-content:center}
+.badge.on .bcircle{background:#0E7490}
+.alert{border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600}
+.alert.err{background:#FEE2E2;color:#7F1D1D}.alert.ok{background:#DCFCE7;color:#14532D;font-size:13.5px;font-weight:700}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;border:0;background:transparent;padding:0}
+.track{width:44px;height:24px;border-radius:12px;padding:2px;display:flex;background:#94A3B8;justify-content:flex-start}
+.sw[aria-checked=true] .track{background:#0E7490;justify-content:flex-end}
+.knob{width:20px;height:20px;border-radius:50%;background:#fff}
+.step{width:44px;height:44px;border:1px solid #94A3B8;border-radius:12px;background:#fff;font-size:20px;font-weight:700}
+.adminbar{background:#0F172A;color:#fff}
+@media (min-width:700px){.shell{margin:20px auto;min-height:calc(100vh - 40px);border-radius:28px;overflow:hidden}.hdr{border-radius:0}}
+@media (min-width:700px){.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script>
+(function () {
+'use strict';
+var KEY = 'sejalan-demo-v2';
+var CFG = window.SEJALAN_CONFIG || {};
+var API = String(CFG.API_URL || '').trim();
+var LIVE = !!API;
+var TKEY = 'sejalan-token';
+var TOKEN = '';
+try { TOKEN = localStorage.getItem(TKEY) || ''; } catch (e) {}
+function setToken(t) { TOKEN = t || ''; try { if (t) localStorage.setItem(TKEY, t); else localStorage.removeItem(TKEY); } catch (e) {} }
+function net(url, opt) {
+var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+var timer = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
+if (ctl) opt.signal = ctl.signal;
+return fetch(url, opt).then(function (r) { return r.json(); }).then(function (j) {
+if (timer) clearTimeout(timer);
+if (!j || !j.ok) { var e = new Error((j && j.error) || 'Gagal memproses permintaan.'); e.code = j && j.code; throw e; }
+return j;
+}, function () { if (timer) clearTimeout(timer); throw new Error('Tidak bisa terhubung ke server. Periksa koneksi lalu coba lagi.'); });
+}
+function api(action, payload) {
+var body = Object.assign({ action: action, token: TOKEN }, payload || {});
+return net(API, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
+}
+function apiGet(action) { return net(API + (API.indexOf('?') >= 0 ? '&' : '?') + 'action=' + action + '&_=' + Date.now(), {}); }
+function relTime(ms) {
+var m = Math.floor((Date.now() - ms) / 60000);
+if (m < 1) return 'Baru saja';
+if (m < 60) return m + ' menit lalu';
+var h = Math.floor(m / 60); if (h < 24) return h + ' jam lalu';
+var d = Math.floor(h / 24); if (d < 7) return d + ' hari lalu';
+if (d < 30) return Math.floor(d / 7) + ' minggu lalu';
+return Math.floor(d / 30) + ' bulan lalu';
+}
+var app = document.getElementById('app');
+
+var PLACES = [
+{"id": 1, "code": "JBD-00009", "name": "Plaza Indonesia", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Pusat", "address": "Jl. M.H. Thamrin Kav. 28-30, Jakarta Pusat", "rating": 4.7, "count": 86, "km": 3.1, "days": 3},
+{"id": 2, "code": "JBD-00001", "name": "Grand Indonesia Mall", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Pusat", "address": "Jl. M.H. Thamrin No. 1, Jakarta Pusat", "rating": 4.7, "count": 142, "km": 3.2, "days": 6},
+{"id": 3, "code": "JBD-00015", "name": "Sushi Go!", "type": "Restoran", "sub": "Sushi", "city": "Bekasi", "address": "Summarecon Mall Bekasi, Lantai 2, Jl. Ahmad Yani, Bekasi Utara, Bekasi", "rating": 4.4, "count": 27, "km": 18.4, "days": 1},
+{"id": 4, "code": "JBD-00003", "name": "Mall Thamrin City", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Pusat", "address": "Jl. Kebon Kacang Raya No. 29-31, Jakarta Pusat", "rating": 4.4, "count": 38, "km": 3.6, "days": 12},
+{"id": 5, "code": "JBD-00025", "name": "Kluwih Sunda Authentic", "type": "Restoran", "sub": "Casual Dining", "city": "Bogor", "address": "Jl. Bina Marga I No. 12, Bogor Timur, Bogor", "rating": 4.4, "count": 11, "km": 52.0, "days": 9},
+{"id": 6, "code": "JBD-00016", "name": "Tom Sushi", "type": "Restoran", "sub": "Jepang", "city": "Bekasi", "address": "Grand Galaxy Park, Lantai Ground, Jl. Grand Galaxy Boulevard, Bekasi Selatan, Bekasi", "rating": 3.8, "count": 9, "km": 20.1, "days": 20},
+{"id": 7, "code": "JBD-00030", "name": "Midori", "type": "Restoran", "sub": "Jepang", "city": "Bogor", "address": "Jl. Pajajaran No. 53, Bogor Tengah, Bogor", "rating": 4, "count": 5, "km": 51.2, "days": 2},
+{"id": 8, "code": "JBD-04201", "name": "Monumen Nasional", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Pusat", "address": "", "rating": 4.6, "count": 190, "km": 5.6, "days": 30},
+{"id": 9, "code": "JBD-04211", "name": "Museum Nasional", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Pusat", "address": "", "rating": 4.6, "count": 164, "km": 3.9, "days": 8},
+{"id": 10, "code": "JBD-04241", "name": "Taman Ismail Marzuki", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Pusat", "address": "", "rating": 4.6, "count": 123, "km": 3.5, "days": 28},
+{"id": 11, "code": "JBD-04224", "name": "Perpustakaan Nasional", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Pusat", "address": "", "rating": 4.7, "count": 104, "km": 2.6, "days": 14},
+{"id": 12, "code": "JBD-04190", "name": "Galeri Nasional Indonesia", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Pusat", "address": "", "rating": 4.6, "count": 23, "km": 6.2, "days": 16},
+{"id": 13, "code": "JBD-04248", "name": "Taman Suropati", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Pusat", "address": "", "rating": 4.6, "count": 80, "km": 6.8, "days": 2},
+{"id": 14, "code": "JBD-04244", "name": "Taman Menteng", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Pusat", "address": "", "rating": 4.5, "count": 132, "km": 3.1, "days": 19},
+{"id": 15, "code": "JBD-04242", "name": "Taman Lapangan Banteng", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Pusat", "address": "", "rating": 4.7, "count": 54, "km": 6.3, "days": 29},
+{"id": 16, "code": "JBD-04182", "name": "Masjid Istiqlal", "type": "Tempat ibadah", "sub": "Tempat ibadah", "city": "Jakarta Pusat", "address": "", "rating": 4.7, "count": 207, "km": 4.2, "days": 8},
+{"id": 17, "code": "JBD-04180", "name": "Gereja Katedral", "type": "Tempat ibadah", "sub": "Tempat ibadah", "city": "Jakarta Pusat", "address": "", "rating": 4.8, "count": 24, "km": 4.0, "days": 7},
+{"id": 18, "code": "JBD-00007", "name": "Pasar Tanah Abang", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Pusat", "address": "", "rating": 4, "count": 221, "km": 5.5, "days": 14},
+{"id": 19, "code": "JBD-00010", "name": "Wisata Kuliner Pecenongan", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Pusat", "address": "", "rating": 5, "count": 89, "km": 7.7, "days": 30},
+{"id": 20, "code": "JBD-04199", "name": "Kota Tua", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Barat", "address": "", "rating": 4.6, "count": 123, "km": 11.9, "days": 16},
+{"id": 21, "code": "JBD-04206", "name": "Museum Fatahillah", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Barat", "address": "", "rating": 4.4, "count": 206, "km": 11.7, "days": 3},
+{"id": 22, "code": "JBD-04204", "name": "Museum Bank Indonesia", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Barat", "address": "", "rating": 4.7, "count": 25, "km": 10.3, "days": 11},
+{"id": 23, "code": "JBD-04220", "name": "Museum Wayang", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Barat", "address": "", "rating": 4.5, "count": 137, "km": 10.4, "days": 19},
+{"id": 24, "code": "JBD-04210", "name": "Museum MACAN", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Barat", "address": "", "rating": 4.5, "count": 64, "km": 9.0, "days": 8},
+{"id": 25, "code": "JBD-04193", "name": "Jakarta Aquarium dan Safari", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Barat", "address": "", "rating": 4.6, "count": 44, "km": 12.1, "days": 5},
+{"id": 26, "code": "JBD-04234", "name": "Skyrink - Mall Taman Anggrek", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Barat", "address": "", "rating": 4.5, "count": 98, "km": 13.1, "days": 4},
+{"id": 27, "code": "JBD-04181", "name": "Klenteng Jin De Yuan", "type": "Tempat ibadah", "sub": "Tempat ibadah", "city": "Jakarta Barat", "address": "", "rating": 4.5, "count": 35, "km": 11.5, "days": 17},
+{"id": 28, "code": "JBD-00008", "name": "Pecinan Glodok", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Barat", "address": "", "rating": 4.3, "count": 33, "km": 12.5, "days": 1},
+{"id": 29, "code": "JBD-00004", "name": "Pasar Petak Sembilan", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Barat", "address": "", "rating": 4.4, "count": 78, "km": 10.6, "days": 4},
+{"id": 30, "code": "JBD-04240", "name": "Taman Impian Jaya Ancol", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Utara", "address": "", "rating": 4.5, "count": 177, "km": 13.8, "days": 24},
+{"id": 31, "code": "JBD-04187", "name": "Dunia Fantasi", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Utara", "address": "", "rating": 4.6, "count": 185, "km": 10.7, "days": 3},
+{"id": 32, "code": "JBD-04222", "name": "Pantai Ancol", "type": "Wisata & rekreasi", "sub": "Bahari", "city": "Jakarta Utara", "address": "", "rating": 4.4, "count": 29, "km": 9.4, "days": 17},
+{"id": 33, "code": "JBD-04253", "name": "Wisata Alam Mangrove Angke", "type": "Wisata & rekreasi", "sub": "Cagar Alam", "city": "Jakarta Utara", "address": "", "rating": 4.3, "count": 108, "km": 12.4, "days": 8},
+{"id": 34, "code": "JBD-04251", "name": "Waterboom PIK", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Utara", "address": "", "rating": 4.4, "count": 87, "km": 13.6, "days": 20},
+{"id": 35, "code": "JBD-00005", "name": "Pasar Seni", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Utara", "address": "", "rating": 4.4, "count": 114, "km": 11.9, "days": 6},
+{"id": 36, "code": "JBD-04245", "name": "TMII (Taman Mini Indonesia Indah)", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Timur", "address": "", "rating": 4.5, "count": 100, "km": 14.8, "days": 30},
+{"id": 37, "code": "JBD-04235", "name": "SnowBay Waterpark", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Timur", "address": "", "rating": 4.3, "count": 54, "km": 16.0, "days": 8},
+{"id": 38, "code": "JBD-04185", "name": "Bumi Perkemahan Cibubur", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Timur", "address": "", "rating": 4.5, "count": 117, "km": 18.8, "days": 24},
+{"id": 39, "code": "JBD-04197", "name": "Kebun Binatang Ragunan", "type": "Wisata & rekreasi", "sub": "Cagar Alam", "city": "Jakarta Selatan", "address": "", "rating": 4.5, "count": 253, "km": 10.6, "days": 24},
+{"id": 40, "code": "JBD-04233", "name": "Setu Babakan", "type": "Wisata & rekreasi", "sub": "Budaya", "city": "Jakarta Selatan", "address": "", "rating": 4.4, "count": 27, "km": 14.1, "days": 2},
+{"id": 41, "code": "JBD-04239", "name": "Taman Hutan Tebet", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Selatan", "address": "", "rating": 4.4, "count": 137, "km": 13.3, "days": 20},
+{"id": 42, "code": "JBD-04198", "name": "Kidzania", "type": "Wisata & rekreasi", "sub": "Taman Hiburan", "city": "Jakarta Selatan", "address": "", "rating": 4.6, "count": 73, "km": 10.8, "days": 28},
+{"id": 43, "code": "JBD-00006", "name": "Pasar Taman Puring", "type": "Perbelanjaan", "sub": "Pusat belanja", "city": "Jakarta Selatan", "address": "", "rating": 4.4, "count": 28, "km": 8.5, "days": 7},
+{"id": 44, "code": "JBD-04230", "name": "Pulau Tidung", "type": "Wisata & rekreasi", "sub": "Bahari", "city": "Kepulauan Seribu", "address": "", "rating": 4.5, "count": 114, "km": 58.9, "days": 14},
+{"id": 45, "code": "JBD-04225", "name": "Pulau Bidadari", "type": "Wisata & rekreasi", "sub": "Bahari", "city": "Kepulauan Seribu", "address": "", "rating": 4.6, "count": 71, "km": 41.7, "days": 3},
+{"id": 46, "code": "JBD-00049", "name": "1/15 Coffee", "type": "Restoran", "sub": "Cafe", "city": "Jakarta Pusat", "address": "Jl. Dr. Kusuma Atmaja No. 79, Thamrin, Jakarta", "rating": 4.3, "count": 95, "km": 3.5, "days": 5},
+{"id": 47, "code": "JBD-00059", "name": "Al Jazeerah Signature", "type": "Restoran", "sub": "Arabian", "city": "Jakarta Pusat", "address": "Jl. Johar No. 8, Menteng, Jakarta", "rating": 4.3, "count": 143, "km": 6.4, "days": 27},
+{"id": 48, "code": "JBD-00064", "name": "Aromanis Restaurant", "type": "Restoran", "sub": "Indonesian", "city": "Jakarta Pusat", "address": "Jl. Johar No. 1, Menteng, Jakarta", "rating": 4.1, "count": 48, "km": 6.0, "days": 15},
+{"id": 49, "code": "JBD-00080", "name": "Bakmi Roxy", "type": "Restoran", "sub": "Bakmi", "city": "Jakarta Pusat", "address": "Jl. Cikini Raya No. 55, Cikini, Jakarta", "rating": 3.3, "count": 26, "km": 5.3, "days": 17},
+{"id": 50, "code": "JBD-00051", "name": "3 Wise Monkeys", "type": "Restoran", "sub": "Jepang", "city": "Jakarta Selatan", "address": "Jl. Senopati No. 46, Senopati, Jakarta", "rating": 4.2, "count": 6, "km": 15.9, "days": 7},
+{"id": 51, "code": "JBD-00053", "name": "7 Speed Coffee", "type": "Restoran", "sub": "Café", "city": "Jakarta Selatan", "address": "Jl. Kemang Utara Raya No. 33-1, Kemang, Jakarta", "rating": 4.4, "count": 33, "km": 8.5, "days": 3},
+{"id": 52, "code": "JBD-00063", "name": "Aoki Japanese Cuisine - Hotel Gran Mahakam", "type": "Restoran", "sub": "Sushi", "city": "Jakarta Selatan", "address": "Hotel Gran Mahakam, Jl. Mahakam I No. 8, Blok M, Jakarta", "rating": 4.1, "count": 108, "km": 7.4, "days": 26},
+{"id": 53, "code": "JBD-00069", "name": "BEAU Bakery", "type": "Restoran", "sub": "Bakery", "city": "Jakarta Selatan", "address": "Jl. Cikajang No. 29, Senopati, Jakarta", "rating": 4.2, "count": 124, "km": 10.2, "days": 2},
+{"id": 54, "code": "JBD-00058", "name": "Akatama", "type": "Restoran", "sub": "Jepang", "city": "Jakarta Utara", "address": "PIK Avenue Mall, Lantai Ground, Jl. Pantai Indah Kapuk, Pantai Indah Kapuk, Jakarta", "rating": 4.1, "count": 35, "km": 9.5, "days": 4},
+{"id": 55, "code": "JBD-00076", "name": "Bakmi Karet Asiu", "type": "Restoran", "sub": "Bakmi", "city": "Jakarta Utara", "address": "Jl. Kopyor Raya, Blok Q1 No. 10, Kelapa Gading, Jakarta", "rating": 4.1, "count": 67, "km": 9.1, "days": 12},
+{"id": 56, "code": "JBD-00082", "name": "Bakmi Tan", "type": "Restoran", "sub": "Bakmi", "city": "Jakarta Utara", "address": "Jl. Muara Karang Raya, Pluit, Jakarta", "rating": 3.7, "count": 30, "km": 13.5, "days": 23},
+{"id": 57, "code": "JBD-00052", "name": "3rd Place - Posto Dormire Hotel", "type": "Restoran", "sub": "Barat", "city": "Jakarta Barat", "address": "Posto Dormire Hotel, Jl. Dr. Susilo Raya No. 3, Grogol, Jakarta", "rating": 4.1, "count": 81, "km": 12.5, "days": 15},
+{"id": 58, "code": "JBD-00142", "name": "Genki Sushi", "type": "Restoran", "sub": "Jepang", "city": "Jakarta Barat", "address": "Lippo Mall Puri @ The St. Moritz, Lantai Lower Ground, Jl. Puri Indah Boulevard Blok U No. 1, Puri Indah, Jakarta", "rating": 4.1, "count": 49, "km": 10.2, "days": 21},
+{"id": 59, "code": "JBD-00056", "name": "Abura Soba Yamatoten", "type": "Restoran", "sub": "Jepang", "city": "Jakarta Barat", "address": "Lippo Mall Puri @ The St. Moritz, Jl. Puri Indah Boulevard Blok U No. 1, Puri Indah, Jakarta", "rating": 3.8, "count": 76, "km": 10.6, "days": 8},
+{"id": 60, "code": "JBD-00054", "name": "AEON Sushi", "type": "Restoran", "sub": "Sushi", "city": "Jakarta Timur", "address": "AEON Mall, Lantai Ground Jl. Jakarta Garden City, Cakung, Jakarta", "rating": 4.3, "count": 149, "km": 13.7, "days": 15},
+{"id": 61, "code": "JBD-00176", "name": "Ichiban Sushi", "type": "Restoran", "sub": "Sushi", "city": "Jakarta Timur", "address": "Mall@Bassura City, Lantai Ground, Jl. Jendral Basuki Rahmat No. 1, Jatinegara, Jakarta", "rating": 3.5, "count": 72, "km": 13.2, "days": 1},
+{"id": 62, "code": "JBD-04149", "name": "Dolce e Salato", "type": "Restoran", "sub": "Pizza", "city": "Tangerang", "address": "Jl. Alam Sutera Boulevard Alam Sutera, Serpong Utara, Tangerang", "rating": 4, "count": 106, "km": 34.0, "days": 13},
+{"id": 63, "code": "JBD-04142", "name": "A Paw Noodle House", "type": "Restoran", "sub": "Chinese", "city": "Tangerang", "address": "Summarecon Mall Serpong, Lantai 2, Food Temptation, Jl. Boulevard Gading Serpong, Serpong Utara, Tangerang", "rating": 4.1, "count": 82, "km": 38.0, "days": 5},
+{"id": 64, "code": "JBD-00042", "name": "Hiroya Japanese Restaurant", "type": "Restoran", "sub": "Jepang", "city": "Depok", "address": "Universitas Indonesia, PSJ, Jl. Prof. Dr. Selo Soemardjan, Beji, Depok", "rating": 4.1, "count": 20, "km": 31.7, "days": 4},
+{"id": 65, "code": "JBD-00048", "name": "YamMie Hotplate", "type": "Restoran", "sub": "Bakmi", "city": "Depok", "address": "Margo City, Lantai 2, Food Court, Jl. Margonda Raya, Beji, Depok", "rating": 4, "count": 85, "km": 26.2, "days": 26},
+{"id": 66, "code": "JBD-00022", "name": "Foresthree", "type": "Restoran", "sub": "Café", "city": "Bogor", "address": "Jl. H. Achmad Adnawijaya, Bogor Utara, Bogor", "rating": 4.2, "count": 65, "km": 52.5, "days": 15},
+{"id": 67, "code": "JBD-00023", "name": "Giuliani Ristorante e Pizza", "type": "Restoran", "sub": "Itali", "city": "Bogor", "address": "Taman Budaya Sentul, Jl. Siliwangi No. 1, Sentul, Bogor", "rating": 4.3, "count": 147, "km": 49.0, "days": 3},
+{"id": 68, "code": "JBD-00017", "name": "Tsamara Resto & Function Hall", "type": "Restoran", "sub": "Casual Dining", "city": "Bekasi", "address": "Jl. Raya Hankam No. 69, Pondok Melati, Bekasi", "rating": 4.1, "count": 150, "km": 21.6, "days": 8}
+];
+var ROLES = [
+{ id: 'pengguna', title: 'Saya pengguna kursi roda', desc: 'Pengalaman langsung Anda membantu orang lain menilai tempat dengan lebih tepat.', label: 'Pengguna kursi roda' },
+{ id: 'keluarga', title: 'Saya keluarga atau pendamping', desc: 'Saya mendampingi anggota keluarga atau kerabat yang menggunakan kursi roda.', label: 'Keluarga atau pendamping' },
+{ id: 'relawan', title: 'Saya relawan pengisi data', desc: 'Saya tidak menggunakan kursi roda, tetapi ingin membantu melengkapi data tempat.', label: 'Relawan pengisi data' },
+{ id: 'admin', title: 'Saya admin pengelola', desc: 'Mengatur pertanyaan, bobot skor, dan akun admin. Perlu kode undangan.', label: 'Admin' }
+];
+var BADGES = [['Langkah Pertama', 10], ['Penjelajah', 50], ['Penjaga Akses', 150], ['Pelopor Inklusi', 300], ['Pahlawan Akses', 600], ['Legenda Kota Ramah', 1000]];
+var SEEDS = [
+{ initial: 'D', name: 'Dewi A.', role: 'Pengguna kursi roda', n: 5, date: '2 hari lalu', text: '[Contoh ulasan] Pengalaman pengguna tentang pintu masuk, lift, dan toilet ditulis di sini.' },
+{ initial: 'B', name: 'Budi S.', role: 'Keluarga atau pendamping', n: 4, date: '1 minggu lalu', text: '[Contoh ulasan] Catatan pendamping tentang parkir dan jalur di dalam gedung.' }
+];
+
+function freshData() {
+return {
+userName: 'Rahma', adminName: 'Admin Demo', points: 135, reviewTotal: 11, role: 'pengguna',
+admins: [{ name: 'Admin Demo', email: 'admin@sejalan.demo', status: 'Aktif' }],
+questions: [
+{ id: 'q0', text: 'Apakah pintu masuk bebas tangga atau ada ramp?', w: 5, active: true },
+{ id: 'q1', text: 'Apakah lebar pintu cukup untuk kursi roda (sekitar 90 cm)?', w: 4, active: true },
+{ id: 'q2', text: 'Apakah ada lift atau jalur miring ke semua lantai?', w: 4, active: true },
+{ id: 'q3', text: 'Apakah ada toilet yang bisa dimasuki kursi roda?', w: 4, active: true },
+{ id: 'q4', text: 'Apakah ada tempat parkir khusus difabel?', w: 3, active: true },
+{ id: 'q5', text: 'Apakah lantai dan jalur di dalam rata dan tidak licin?', w: 3, active: true },
+{ id: 'q6', text: 'Apakah meja atau kasir bisa dijangkau dari kursi roda?', w: 2, active: false },
+{ id: 'q7', text: 'Apakah petugas siap membantu jika diperlukan?', w: 2, active: false }
+],
+nextQ: 8,
+votes: {"1": {"q0": [80, 4, 0], "q1": [78, 5, 1], "q2": [70, 10, 2], "q3": [40, 35, 6], "q4": [60, 10, 2], "q5": [45, 30, 5], "q6": [50, 20, 5], "q7": [60, 15, 2]}, "2": {"q0": [120, 8, 1], "q1": [110, 15, 2], "q2": [118, 10, 1], "q3": [95, 30, 5], "q4": [60, 40, 8], "q6": [70, 30, 3]}, "3": {"q0": [24, 2, 0], "q1": [22, 3, 0], "q2": [20, 4, 1], "q3": [18, 5, 1], "q4": [4, 6, 12], "q6": [15, 5, 2]}, "4": {"q0": [20, 12, 2], "q1": [30, 5, 1], "q2": [15, 15, 6], "q3": [10, 14, 10], "q5": [25, 9, 2]}, "5": {"q0": [4, 4, 2], "q1": [8, 2, 0], "q3": [1, 2, 7], "q4": [8, 1, 1]}, "6": {"q0": [6, 2, 0], "q2": [1, 1, 5], "q4": [3, 3, 2]}, "7": {"q0": [0, 1, 3], "q4": [2, 1, 1]}, "8": {"q7": [77, 35, 15], "q0": [25, 8, 6], "q6": [61, 32, 18], "q4": [58, 21, 11]}, "9": {"q5": [44, 28, 11], "q6": [43, 18, 10]}, "10": {"q4": [11, 8, 3], "q2": [13, 9, 6], "q0": [21, 14, 13], "q3": [16, 14, 5], "q6": [27, 19, 19], "q7": [11, 6, 6]}, "11": {"q7": [45, 9, 5], "q4": [17, 7, 5], "q1": [23, 7, 3], "q3": [12, 4, 2], "q5": [40, 12, 10]}, "12": {"q4": [4, 3, 2], "q0": [6, 5, 2], "q2": [5, 5, 2], "q3": [5, 3, 2], "q1": [7, 4, 4], "q7": [6, 3, 3], "q5": [7, 5, 4], "q6": [7, 4, 2]}, "13": {"q2": [17, 6, 3], "q4": [13, 3, 3], "q0": [8, 3, 2], "q1": [32, 10, 10], "q3": [39, 10, 4], "q5": [9, 4, 2], "q6": [38, 9, 5]}, "14": {"q4": [21, 4, 2], "q5": [29, 8, 4], "q1": [34, 12, 7], "q6": [20, 4, 2], "q0": [13, 5, 3], "q2": [37, 11, 8], "q7": [64, 15, 12], "q3": [60, 18, 14]}, "15": {"q2": [29, 5, 3], "q0": [11, 1, 1], "q5": [7, 2, 1], "q3": [27, 7, 2], "q7": [21, 2, 1], "q4": [10, 2, 1], "q6": [11, 1, 0]}, "16": {"q1": [38, 5, 5], "q4": [97, 17, 7]}, "17": {"q7": [2, 1, 0], "q5": [2, 1, 0], "q1": [7, 3, 1], "q4": [11, 2, 1], "q6": [5, 2, 1]}, "18": {"q5": [63, 55, 35], "q3": [32, 29, 19], "q6": [37, 43, 22], "q7": [57, 47, 40], "q4": [23, 19, 9], "q1": [39, 32, 22], "q2": [26, 24, 13], "q0": [34, 41, 16]}, "19": {"q4": [6, 6, 4], "q2": [17, 20, 14], "q3": [15, 16, 11], "q5": [16, 22, 12], "q0": [8, 9, 8], "q6": [12, 10, 7], "q1": [21, 24, 13]}, "20": {"q6": [61, 15, 7], "q4": [62, 12, 11], "q7": [32, 9, 3]}, "21": {"q5": [56, 30, 12], "q1": [81, 29, 17], "q4": [25, 10, 6], "q2": [26, 10, 7], "q6": [28, 16, 6], "q7": [63, 30, 19], "q0": [79, 24, 21], "q3": [29, 13, 13]}, "22": {"q5": [3, 2, 1], "q3": [7, 4, 1], "q0": [6, 3, 1], "q1": [3, 2, 1], "q7": [7, 3, 3], "q4": [7, 3, 3], "q2": [7, 6, 2]}, "23": {"q5": [33, 8, 6], "q7": [27, 11, 10], "q1": [42, 22, 12], "q4": [21, 12, 4]}, "24": {"q4": [5, 2, 2], "q1": [15, 10, 3], "q0": [13, 8, 3], "q2": [15, 9, 7]}, "25": {"q7": [18, 1, 1], "q1": [13, 3, 2], "q0": [20, 1, 1], "q5": [13, 3, 1], "q3": [12, 1, 1]}, "26": {"q1": [8, 9, 3], "q7": [26, 21, 10], "q0": [32, 19, 9], "q2": [30, 25, 10]}, "27": {"q1": [11, 1, 0], "q6": [5, 1, 0], "q4": [16, 1, 0], "q0": [20, 1, 1], "q2": [16, 1, 0], "q5": [16, 1, 0], "q3": [16, 2, 1], "q7": [6, 1, 0]}, "28": {"q6": [8, 7, 3], "q3": [10, 5, 4], "q2": [10, 5, 4], "q7": [2, 1, 1], "q0": [7, 4, 2], "q1": [6, 3, 3], "q5": [5, 6, 2]}, "29": {"q1": [16, 6, 2], "q3": [10, 2, 1], "q7": [26, 6, 6]}, "30": {"q5": [19, 4, 3], "q6": [84, 13, 11], "q4": [55, 12, 7]}, "31": {"q0": [43, 29, 14], "q4": [44, 27, 24], "q2": [31, 28, 15], "q1": [37, 23, 19], "q6": [45, 47, 21], "q5": [16, 14, 5], "q3": [23, 17, 6], "q7": [31, 25, 11]}, "32": {"q3": [3, 1, 1], "q5": [9, 2, 2], "q6": [8, 1, 1], "q4": [7, 2, 1]}, "33": {"q3": [8, 9, 3], "q1": [18, 12, 5], "q6": [23, 18, 11], "q2": [21, 13, 13], "q0": [23, 20, 14]}, "34": {"q4": [43, 10, 6], "q5": [35, 5, 2], "q6": [20, 2, 1], "q0": [13, 2, 1], "q7": [28, 3, 3], "q3": [22, 7, 3]}, "35": {"q7": [65, 2, 1], "q5": [30, 5, 4], "q4": [52, 5, 4], "q6": [36, 4, 2]}, "36": {"q7": [23, 1, 1], "q5": [19, 2, 1], "q4": [45, 4, 3], "q3": [54, 2, 1], "q0": [38, 1, 1]}, "37": {"q2": [8, 1, 0], "q1": [23, 1, 0], "q0": [16, 1, 0], "q6": [9, 1, 0]}, "38": {"q5": [36, 12, 10], "q7": [37, 7, 7], "q6": [21, 5, 2], "q2": [45, 12, 10]}, "39": {"q5": [114, 7, 6], "q4": [128, 15, 9], "q1": [31, 4, 3], "q7": [50, 4, 3], "q0": [34, 8, 5], "q2": [77, 14, 8], "q3": [107, 10, 5]}, "40": {"q3": [12, 4, 2], "q2": [8, 4, 2], "q5": [11, 4, 2]}, "41": {"q0": [29, 8, 5], "q4": [63, 11, 9], "q2": [43, 12, 5], "q6": [38, 5, 5], "q5": [31, 7, 3], "q7": [59, 16, 7]}, "42": {"q6": [35, 7, 4], "q4": [31, 10, 9], "q3": [22, 4, 1], "q0": [13, 3, 2], "q5": [27, 9, 4], "q1": [13, 5, 3], "q2": [24, 4, 3], "q7": [19, 4, 2]}, "43": {"q1": [12, 1, 0], "q4": [4, 1, 0], "q0": [12, 1, 0], "q7": [8, 0, 0], "q6": [11, 1, 1], "q5": [13, 1, 0]}, "44": {"q2": [19, 24, 10], "q1": [9, 8, 7], "q7": [11, 8, 5], "q4": [30, 29, 20], "q3": [35, 21, 16], "q0": [16, 18, 8], "q5": [27, 25, 11]}, "45": {"q7": [26, 10, 5], "q4": [10, 2, 1], "q2": [20, 4, 2]}, "46": {"q0": [13, 8, 5], "q4": [33, 17, 7], "q7": [16, 8, 3], "q5": [14, 8, 4], "q1": [33, 14, 9], "q2": [20, 8, 8], "q3": [25, 10, 6], "q6": [25, 20, 7]}, "47": {"q5": [29, 13, 7], "q3": [41, 26, 13], "q4": [47, 22, 16], "q0": [42, 24, 9], "q6": [11, 5, 5], "q7": [41, 22, 14]}, "48": {"q2": [8, 3, 2], "q1": [14, 7, 5], "q6": [5, 3, 2], "q4": [10, 4, 3], "q3": [15, 5, 3], "q0": [15, 10, 7], "q5": [5, 3, 2], "q7": [10, 6, 5]}, "49": {"q3": [12, 1, 1], "q6": [4, 1, 0], "q4": [2, 1, 0]}, "50": {"q0": [3, 1, 0], "q5": [1, 1, 0], "q2": [3, 1, 0], "q7": [1, 1, 0], "q4": [3, 1, 0], "q1": [3, 1, 0]}, "51": {"q6": [2, 2, 2], "q0": [6, 6, 5], "q4": [7, 7, 4], "q5": [10, 7, 6]}, "52": {"q2": [32, 14, 8], "q4": [13, 11, 4], "q6": [39, 19, 17], "q7": [24, 9, 5], "q5": [21, 9, 4], "q3": [10, 8, 3]}, "53": {"q6": [41, 15, 7], "q1": [43, 16, 6], "q4": [45, 15, 12], "q7": [30, 15, 5], "q2": [40, 12, 6]}, "54": {"q7": [4, 1, 0], "q3": [6, 2, 2], "q0": [9, 1, 1], "q1": [8, 3, 1], "q4": [5, 2, 1], "q6": [12, 4, 2], "q5": [20, 2, 1], "q2": [18, 3, 2]}, "55": {"q6": [8, 8, 3], "q3": [12, 8, 6], "q5": [18, 14, 8], "q1": [20, 12, 9], "q4": [22, 10, 9], "q7": [23, 13, 9], "q2": [19, 16, 11], "q0": [12, 12, 6]}, "56": {"q3": [8, 9, 3], "q7": [6, 6, 3], "q5": [3, 3, 2]}, "57": {"q5": [21, 16, 10], "q3": [11, 10, 7], "q7": [8, 8, 5], "q6": [22, 22, 10]}, "58": {"q1": [9, 3, 2], "q6": [21, 5, 3], "q2": [19, 4, 1], "q5": [14, 4, 2], "q7": [23, 5, 2], "q4": [8, 1, 1], "q0": [9, 3, 2], "q3": [11, 4, 2]}, "59": {"q2": [13, 4, 4], "q4": [26, 8, 6], "q5": [31, 8, 4], "q6": [36, 6, 3], "q3": [17, 5, 3], "q7": [39, 7, 3]}, "60": {"q1": [35, 29, 27], "q6": [7, 8, 8], "q4": [13, 20, 7], "q0": [23, 37, 18], "q2": [17, 16, 16], "q3": [8, 11, 7], "q5": [19, 22, 8], "q7": [28, 30, 24]}, "61": {"q1": [4, 3, 3], "q0": [9, 9, 6], "q4": [5, 4, 2], "q7": [14, 10, 9]}, "62": {"q5": [14, 16, 11], "q6": [9, 13, 10], "q3": [6, 9, 4]}, "63": {"q4": [26, 17, 14], "q3": [18, 17, 7], "q7": [22, 16, 16], "q0": [17, 15, 9], "q1": [9, 9, 8]}, "64": {"q2": [6, 1, 1], "q6": [3, 0, 0], "q4": [12, 1, 1], "q7": [9, 1, 1], "q3": [7, 1, 0]}, "65": {"q7": [16, 18, 9], "q2": [18, 20, 9], "q1": [9, 7, 6], "q3": [13, 13, 8], "q4": [21, 20, 7], "q0": [9, 11, 9], "q5": [21, 20, 11], "q6": [12, 12, 11]}, "66": {"q0": [27, 11, 4], "q6": [13, 8, 5], "q7": [13, 6, 3], "q1": [11, 4, 3], "q3": [15, 6, 4], "q5": [15, 8, 6]}, "67": {"q2": [26, 4, 3], "q6": [41, 12, 6], "q1": [67, 9, 5], "q4": [52, 12, 7]}, "68": {"q2": [69, 18, 13], "q1": [51, 17, 7], "q3": [15, 4, 3], "q0": [57, 26, 16], "q6": [42, 16, 10], "q5": [22, 7, 5], "q7": [70, 18, 17], "q4": [19, 6, 2]}},
+added: {},
+customPlaces: [],
+nextPid: 1001,
+history: [{ name: 'Plaza Indonesia', date: '5 hari lalu', pts: 20 }, { name: 'Pasar Seni', date: '2 minggu lalu', pts: 15 }]
+};
+}
+var PERSIST = ['userName', 'adminName', 'points', 'reviewTotal', 'role', 'admins', 'questions', 'nextQ', 'votes', 'added', 'customPlaces', 'nextPid', 'history'];
+var S = Object.assign({
+screen: 'masuk', session: null, authMode: 'masuk', regName: '', code: '', authErr: false,
+adminTab: 'q', q: '', types: {}, cities: {}, minFill: 0, minRating: 0, minScore: 0, tab: 'terramah',
+placeId: 1, limit: 10, rating: 0, ans: {}, text: '', err: false, toast: '', draft: { name: '', type: 'Restoran', city: 'Jakarta Pusat', addr: '' }, addErr: false
+}, freshData());
+S.email = ''; S.pass = ''; S.authMsg = ''; S.netErr = ''; S.bootErr = ''; S.busy = false; S.reviews = null;
+if (LIVE) { S.screen = 'memuat'; S.userName = ''; S.adminName = ''; S.points = 0; S.reviewTotal = 0; S.role = 'pengguna'; S.admins = []; S.questions = []; S.nextQ = 0; S.votes = {}; S.added = {}; S.customPlaces = []; S.nextPid = 1001; S.history = []; PLACES = []; }
+try {
+var raw = localStorage.getItem(KEY);
+if (raw && !LIVE) { var saved = JSON.parse(raw); PERSIST.forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; }); }
+} catch (e) {}
+function save() { if (LIVE) return; try { var o = {}; PERSIST.forEach(function (k) { o[k] = S[k]; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function fmt(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+function fmt2(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+function initialOf(n) { return ((n || 'P').trim().charAt(0) || 'P').toUpperCase(); }
+
+function allPlaces() { return PLACES.concat(S.customPlaces || []); }
+function placeById(id) { return allPlaces().filter(function (p) { return p.id === id; })[0]; }
+
+/* ---------- soring ---------- */
+function calc(pid, votes, qs) {
+var vs = votes[pid] || {};
+var num = 0, den = 0, answered = 0;
+var lines = qs.filter(function (q) { return q.active; }).map(function (q) {
+var v = vs[q.id];
+var n = v ? v[0] + v[1] + v[2] : 0;
+if (n === 0) return { id: q.id, text: q.text, w: q.w, n: 0, val: null };
+var val = (v[0] + 0.5 * v[1]) / n;
+num += q.w * val; den += q.w; answered++;
+return { id: q.id, text: q.text, w: q.w, n: n, val: val };
+});
+var total = lines.length;
+return { score: den > 0 ? Math.round(num / den * 100) : 0, answered: answered, total: total, lines: lines, num: num, den: den };
+}
+function status(val) { return val === null ? 'Belum ada data' : val >= 0.75 ? 'Ya' : val >= 0.35 ? 'Sebagian' : 'Tidak'; }
+function scoreCls(s) { return s >= 80 ? 'g' : s >= 60 ? 'a' : 'r'; }
+function stCls(s) { return s === 'Ya' ? 'g' : s === 'Sebagian' ? 'a' : s === 'Tidak' ? 'r' : 'n'; }
+function levelOf(s) { return s >= 80 ? 'Sangat ramah' : s >= 60 ? 'Cukup ramah' : 'Kurang ramah'; }
+
+function derive() {
+var computed = allPlaces().map(function (p) {
+var c = calc(p.id, S.votes, S.questions);
+var add = S.added[p.id] || [];
+var sum = add.reduce(function (a, r) { return a + r.n; }, 0);
+var count = p.count + add.length;
+return { p: p, c: c, count: count, rating: count > 0 ? (p.rating * p.count + sum) / count : 0, pctFill: c.total > 0 ? c.answered / c.total * 100 : 0 };
+});
+var tk = Object.keys(S.types).filter(function (k) { return S.types[k]; });
+var ck = Object.keys(S.cities).filter(function (k) { return S.cities[k]; });
+var matches = computed.filter(function (x) {
+return (tk.length === 0 || tk.indexOf(x.p.type) >= 0) && (ck.length === 0 || ck.indexOf(x.p.city) >= 0) &&
+x.pctFill >= S.minFill && x.rating >= S.minRating && x.c.score >= S.minScore &&
+x.p.name.toLowerCase().indexOf(S.q.toLowerCase()) >= 0;
+});
+return { computed: computed, matches: matches, tk: tk, ck: ck };
+}
+
+/* ---------- potongan tampilan ---------- */
+var STAR = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>';
+function stars(n, size) {
+var o = '';
+for (var i = 0; i < 5; i++) o += '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + (i < n ? '#F59E0B' : '#CBD5E1') + '" aria-hidden="true">' + STAR + '</svg>';
+return '<span class="row" style="gap:1px" role="img" aria-label="' + n + ' dari 5 bintang">' + o + '</span>';
+}
+
+/* ---------- gambar ilustrasi per area (dummy) ---------- */
+var PAL = {
+'Jakarta Pusat': ['#BAE6FD', '#EAF6FE', '#94A3B8'], 'Jakarta Utara': ['#A5F3FC', '#ECFEFF', '#67B7C4'],
+'Jakarta Barat': ['#C7D2FE', '#EEF2FF', '#8B93C9'], 'Jakarta Selatan': ['#BBF7D0', '#F0FDF4', '#7DBE91'],
+'Jakarta Timur': ['#FED7AA', '#FFF7ED', '#D9A66E'], 'Tangerang': ['#FBCFE8', '#FDF2F8', '#C58BA8'],
+'Depok': ['#DDD6FE', '#F5F3FF', '#A99BD6'], 'Bekasi': ['#FDE68A', '#FEFCE8', '#C9B25E'],
+'Bogor': ['#99F6E4', '#F0FDFA', '#5BAF9F'], 'Kepulauan Seribu': ['#7DD3FC', '#E0F2FE', '#2D9CC4']
+};
+function hashOf(str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 100003; return h; }
+function kindOf(p) {
+var n = p.name;
+if (/Masjid/.test(n)) return 'masjid';
+if (/Gereja|Katedral/.test(n)) return 'gereja';
+if (/Klenteng/.test(n)) return 'klenteng';
+if (/Monumen|Tugu/.test(n)) return 'monumen';
+if (p.type === 'Perbelanjaan') return /Pasar|Pecinan|Kuliner/.test(n) ? 'pasar' : 'mall';
+if (p.type === 'Restoran') return 'resto';
+if (p.sub === 'Bahari') return 'bahari';
+if (p.sub === 'Cagar Alam' || /Setu/.test(n)) return 'alam';
+if (p.sub === 'Taman Hiburan') return /Suropati|Menteng|Banteng|Hutan/.test(n) ? 'taman' : 'hiburan';
+return 'museum';
+}
+function scene(k) {
+var D = 'fill="#0F172A" fill-opacity=".55"', W = 'fill="#FFFFFF" fill-opacity=".85"', i, o = '';
+if (k === 'museum') {
+o = '<polygon points="20,30 60,13 100,30" ' + D + '/><rect x="22" y="30" width="76" height="5" ' + D + '/>';
+for (i = 0; i < 6; i++) o += '<rect x="' + (27 + i * 13) + '" y="36" width="7" height="21" ' + W + '/>';
+o += '<rect x="18" y="57" width="84" height="5" ' + D + '/><rect x="14" y="62" width="92" height="3" ' + D + '/>';
+} else if (k === 'hiburan') {
+o = '<circle cx="60" cy="36" r="22" fill="none" stroke="#0F172A" stroke-opacity=".6" stroke-width="2"/>';
+o += '<path d="M38,36H82M60,14V58M44.4,20.4L75.6,51.6M75.6,20.4L44.4,51.6M60,36L48,62M60,36L72,62" stroke="#0F172A" stroke-opacity=".5" stroke-width="1.2" fill="none"/>';
+[[82, 36], [38, 36], [60, 14], [60, 58], [75.6, 20.4], [44.4, 51.6], [75.6, 51.6], [44.4, 20.4]].forEach(function (c) { o += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="2.8" fill="#F59E0B"/>'; });
+o += '<polygon points="8,62 19,49 30,62" fill="#0E7490" fill-opacity=".8"/><polygon points="90,62 101,49 112,62" fill="#B91C1C" fill-opacity=".75"/>';
+} else if (k === 'bahari') {
+o = '<circle cx="94" cy="20" r="8" fill="#FDE68A"/><path d="M0,56q10,-5 20,0t20,0t20,0t20,0t20,0t20,0M0,67q10,-5 20,0t20,0t20,0t20,0t20,0t20,0" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.6" fill="none"/>';
+o += '<path d="M44,50h32l-5,7H49z" ' + D + '/><line x1="60" y1="50" x2="60" y2="26" stroke="#0F172A" stroke-opacity=".6" stroke-width="1.2"/><polygon points="61.5,28 61.5,48 77,48" ' + W + '/><polygon points="58.5,32 58.5,48 47,48" fill="#FFFFFF" fill-opacity=".7"/>';
+} else if (k === 'alam') {
+o = '<path d="M0,62q28,-30 56,0z" fill="#0F172A" fill-opacity=".16"/><path d="M50,62q30,-24 62,0z" fill="#0F172A" fill-opacity=".22"/>';
+[[24, 52, 10], [58, 48, 12], [92, 52, 10]].forEach(function (t) { o += '<rect x="' + (t[0] - 1.5) + '" y="' + (t[1] + 2) + '" width="3" height="' + (62 - t[1] - 2) + '" fill="#0F172A" fill-opacity=".6"/><circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + t[2] + '" fill="#14532D" fill-opacity=".62"/>'; });
+} else if (k === 'taman') {
+o = '<path d="M0,66q40,-10 120,0" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3" fill="none"/>';
+[[24, 46, 11], [96, 44, 12]].forEach(function (t) { o += '<rect x="' + (t[0] - 1.5) + '" y="' + t[1] + '" width="3" height="' + (62 - t[1]) + '" fill="#0F172A" fill-opacity=".6"/><circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + t[2] + '" fill="#166534" fill-opacity=".6"/>'; });
+o += '<rect x="48" y="52" width="24" height="3" ' + D + '/><rect x="50" y="55" width="2" height="7" ' + D + '/><rect x="68" y="55" width="2" height="7" ' + D + '/><rect x="48" y="46" width="24" height="2.5" ' + D + '/>';
+} else if (k === 'mall') {
+o = '<rect x="16" y="20" width="88" height="42" ' + D + '/><rect x="16" y="20" width="88" height="7" fill="#0E7490"/>';
+for (i = 0; i < 6; i++) o += '<rect x="' + (22 + i * 13) + '" y="31" width="9" height="7" ' + W + '/><rect x="' + (22 + i * 13) + '" y="42" width="9" height="7" ' + W + '/>';
+o += '<rect x="54" y="50" width="12" height="12" fill="#FFFFFF" fill-opacity=".95"/>';
+} else if (k === 'pasar') {
+for (i = 0; i < 4; i++) { var x = 10 + i * 26; o += '<polygon points="' + x + ',34 ' + (x + 22) + ',34 ' + (x + 25) + ',44 ' + (x - 3) + ',44" fill="' + (i % 2 ? '#FFFFFF' : '#F59E0B') + '" fill-opacity=".92"/><rect x="' + x + '" y="44" width="2" height="18" ' + D + '/><rect x="' + (x + 20) + '" y="44" width="2" height="18" ' + D + '/><rect x="' + x + '" y="53" width="22" height="9" ' + D + '/>'; }
+} else if (k === 'masjid') {
+o = '<path d="M40,50a20,20 0 0 1 40,0z" ' + D + '/><circle cx="60" cy="25" r="3" fill="#FDE68A"/><rect x="34" y="50" width="52" height="12" ' + D + '/>';
+o += '<rect x="20" y="24" width="5" height="38" ' + D + '/><polygon points="20,24 22.5,15 25,24" ' + D + '/><rect x="95" y="24" width="5" height="38" ' + D + '/><polygon points="95,24 97.5,15 100,24" ' + D + '/><path d="M54,62v-7a6,6 0 0 1 12,0v7z" ' + W + '/>';
+} else if (k === 'gereja') {
+o = '<rect x="34" y="34" width="52" height="28" ' + D + '/><rect x="30" y="28" width="14" height="34" ' + D + '/><rect x="76" y="28" width="14" height="34" ' + D + '/><polygon points="30,28 37,8 44,28" ' + D + '/><polygon points="76,28 83,8 90,28" ' + D + '/>';
+o += '<circle cx="60" cy="42" r="6" ' + W + '/><path d="M55,62v-7a5,5 0 0 1 10,0v7z" ' + W + '/>';
+} else if (k === 'klenteng') {
+o = '<polygon points="14,41 106,41 99,47 21,47" fill="#B91C1C" fill-opacity=".85"/><polygon points="26,29 94,29 88,35 32,35" fill="#B91C1C" fill-opacity=".85"/><polygon points="38,17 82,17 77,23 43,23" fill="#B91C1C" fill-opacity=".85"/>';
+o += '<rect x="30" y="47" width="60" height="15" ' + D + '/><rect x="52" y="50" width="16" height="12" ' + W + '/><circle cx="22" cy="52" r="3.5" fill="#DC2626"/><circle cx="98" cy="52" r="3.5" fill="#DC2626"/>';
+} else if (k === 'monumen') {
+o = '<rect x="38" y="58" width="44" height="4" ' + D + '/><rect x="46" y="54" width="28" height="4" ' + D + '/><polygon points="54,54 66,54 63,18 57,18" ' + D + '/><rect x="49" y="38" width="22" height="3" ' + D + '/><circle cx="60" cy="13" r="4.5" fill="#FBBF24"/>';
+} else {
+o = '<rect x="20" y="24" width="80" height="38" ' + D + '/>';
+for (i = 0; i < 8; i++) o += '<rect x="' + (20 + i * 10) + '" y="24" width="10" height="10" fill="' + (i % 2 ? '#FFFFFF' : '#F59E0B') + '" fill-opacity=".95"/>';
+o += '<rect x="28" y="38" width="24" height="14" ' + W + '/><circle cx="40" cy="45" r="4" fill="#F59E0B"/><rect x="70" y="38" width="14" height="24" ' + W + '/>';
+}
+return o;
+}
+function art(p, tag) {
+var pal = PAL[p.city] || PAL['Jakarta Pusat'];
+var h = hashOf(p.name), id = 'g' + p.id + tag;
+var dx = (h % 9) - 4;
+var tr = h % 2 ? 'translate(' + (120 + dx) + ' 0) scale(-1 1)' : 'translate(' + dx + ' 0)';
+var cl = '<ellipse cx="' + (18 + h % 30) + '" cy="' + (12 + h % 9) + '" rx="11" ry="3.6" fill="#FFFFFF" fill-opacity=".75"/><ellipse cx="' + (78 + h % 24) + '" cy="' + (22 + h % 7) + '" rx="9" ry="3" fill="#FFFFFF" fill-opacity=".6"/>';
+return '<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="display:block" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + pal[0] + '"/><stop offset="1" stop-color="' + pal[1] + '"/></linearGradient></defs><rect width="120" height="80" fill="url(#' + id + ')"/>' + cl + '<rect y="62" width="120" height="18" fill="' + pal[2] + '"/><g transform="' + tr + '">' + scene(kindOf(p)) + '</g></svg>';
+}
+var ICON_BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+var ICON_IMG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+function logo() {
+return '<div class="row g10"><div style="width:40px;height:40px;border-radius:12px;background:#0E7490;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><path d="M9 10l2 2 4-4"/></svg></div><span style="font-size:18px;font-weight:700">Sejalan</span></div>';
+}
+function seg(defs, cur, action) {
+return '<div class="seg" role="group">' + defs.map(function (d) {
+return '<button type="button" data-a="' + action + '" data-v="' + d[0] + '" aria-pressed="' + (cur === d[0]) + '">' + d[1] + '</button>';
+}).join('') + '</div>';
+}
+function back(title, target) {
+return '<div class="hdr"><button type="button" class="icon-btn" data-a="go" data-v="' + target + '" aria-label="Kembali">' + ICON_BACK + '</button><h1>' + esc(title) + '</h1></div>';
+}
+
+/* ---------- layar ---------- */
+function vMasuk() {
+var o = '<div class="col g16" style="padding:28px 24px 32px;background:#fff;min-height:100vh">' + logo() + '<div style="background:#ECFEFF;border:1px solid #A5E3EE;border-radius:16px;padding:14px 16px"><div style="font-size:17px;font-weight:700;line-height:1.3;color:#0B5A70">Sejalan menuju tempat yang terbuka untuk semua.</div><div style="font-size:12.5px;line-height:1.5;color:#334155;margin-top:4px">Pengguna kursi roda, keluarga, dan relawan saling berbagi informasi agar setiap perjalanan lebih mudah.</div></div>';
+o += '<div class="col g8"><h1 style="font-size:26px;line-height:1.25;font-weight:700">' + (S.authMode === 'masuk' ? 'Masuk ke Sejalan' : 'Buat akun baru') + '</h1>';
+o += '<p class="muted" style="font-size:14px;line-height:1.5">' + (S.authMode === 'masuk' ? 'Temukan dan nilai tempat yang ramah kursi roda, atau kelola datanya sebagai admin.' : 'Bergabung dan bantu semua orang menemukan tempat yang mudah diakses.') + '</p></div>';
+o += seg([['masuk', 'Masuk'], ['daftar', 'Daftar']], S.authMode, 'authMode');
+if (S.authMode === 'masuk') {
+o += '<div class="col g12"><label class="field">Email<input type="email" id="email" data-i="email" value="' + esc(S.email) + '" placeholder="nama@email.com" autocomplete="email"></label>';
+o += '<label class="field">Kata sandi<input type="password" id="pass" data-i="pass" value="' + esc(S.pass) + '" placeholder="Kata sandi" autocomplete="current-password"></label></div>';
+if (S.authMsg) o += '<div class="alert err" role="alert">' + esc(S.authMsg) + '</div>';
+o += '<button type="button" class="btn" data-a="' + (LIVE ? 'login' : 'loginUser') + '"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Memproses...' : 'Masuk') + '</button>';
+if (!LIVE) {
+o += '<div class="row g10 muted small"><span style="flex:1;height:1px;background:#E2E8F0"></span>atau coba prototipe<span style="flex:1;height:1px;background:#E2E8F0"></span></div>';
+o += '<div class="col g10">';
+o += '<button type="button" class="role" data-a="loginUser" style="border:1.5px solid #0E7490;background:#ECFEFF;align-items:center"><span style="flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#0E7490;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="col" style="gap:2px"><span style="font-size:15px;font-weight:700">Coba sebagai pengguna</span><span class="muted" style="font-size:12.5px;font-weight:400">Cari tempat, beri ulasan, kumpulkan poin</span></span></button>';
+o += '<button type="button" class="role" data-a="demoAdmin" style="border:1.5px solid #0F172A;background:#F8FAFC;align-items:center"><span style="flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#0F172A;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="col" style="gap:2px"><span style="font-size:15px;font-weight:700">Coba sebagai admin</span><span class="muted" style="font-size:12.5px;font-weight:400">Atur pertanyaan, bobot skor, dan akun admin</span></span></button>';
+o += '</div>';
+}
+} else {
+o += '<div class="col g12"><label class="field">Nama lengkap<input type="text" id="regName" data-i="regName" value="' + esc(S.regName) + '" placeholder="Nama Anda" autocomplete="name"></label>';
+o += '<label class="field">Email<input type="email" id="email" data-i="email" value="' + esc(S.email) + '" placeholder="nama@email.com" autocomplete="email"></label>';
+o += '<label class="field">Kata sandi<input type="password" id="pass" data-i="pass" value="' + esc(S.pass) + '" placeholder="Minimal 8 karakter" autocomplete="new-password"></label></div>';
+o += '<div class="col g10"><div class="col" style="gap:2px"><span style="font-size:15px;font-weight:700">Saya bergabung sebagai</span><span class="muted small">Peran pengguna tampil di ulasan agar pembaca tahu sudut pandangnya.</span></div>';
+o += ROLES.map(function (r) {
+return '<button type="button" class="role" data-a="role" data-v="' + r.id + '" aria-pressed="' + (S.role === r.id) + '"><span class="dot"></span><span class="col" style="gap:3px"><span style="font-size:15px;font-weight:700">' + r.title + '</span><span class="muted" style="font-size:12.5px;line-height:1.4;font-weight:400">' + r.desc + '</span></span></button>';
+}).join('') + '</div>';
+if (S.role === 'admin') {
+o += '<label class="field">Kode undangan admin<input type="text" id="code" data-i="code" value="' + esc(S.code) + '" placeholder="Masukkan kode undangan"><span class="muted small" style="font-weight:400">' + (LIVE ? 'Minta kode ke pengelola Sejalan.' : 'Untuk prototipe ini, gunakan kode ADMIN-DEMO.') + '</span></label>';
+}
+if (S.authErr) o += '<div class="alert err" role="alert">Kode undangan tidak cocok. Periksa lagi kode dari pengelola.</div>';
+if (S.authMsg) o += '<div class="alert err" role="alert">' + esc(S.authMsg) + '</div>';
+o += '<button type="button" class="btn" data-a="register"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Memproses...' : 'Buat akun') + '</button>';
+}
+if (!LIVE) o += '<button type="button" data-a="resetDemo" style="border:0;background:transparent;color:#475569;font-size:12.5px;min-height:44px;text-decoration:underline">Atur ulang data demo</button>';
+return o + '</div>';
+}
+
+function vBeranda(D) {
+var o = '';
+if (S.session === 'admin') o += '<div class="adminbar row g10" style="justify-content:space-between;padding:8px 20px;font-size:12.5px"><span>Anda melihat sebagai pengguna</span><button type="button" data-a="go" data-v="admin" style="min-height:36px;padding:0 12px;border:1px solid #7DD3E8;border-radius:10px;background:transparent;color:#7DD3E8;font-size:12.5px;font-weight:700">Kembali ke panel admin</button></div>';
+o += '<div class="col g14" style="background:#fff;padding:22px 20px 16px;border-bottom:1px solid #E2E8F0">';
+o += '<div class="row g12" style="align-items:flex-start;justify-content:space-between"><div class="col" style="gap:2px"><span class="muted" style="font-size:13px">Halo, ' + esc(S.userName) + '</span><h1 style="font-size:22px;line-height:1.25;font-weight:700">Bersama menemukan tempat yang terbuka untuk semua</h1><span class="muted" style="font-size:12.5px;line-height:1.4">Setiap ulasan Anda membuka jalan bagi orang lain.</span></div>';
+o += '<button type="button" data-a="go" data-v="profil" aria-label="Buka profil" class="row g8" style="flex:0 0 auto;min-height:44px;padding:0 12px 0 6px;border-radius:22px;background:#ECFEFF;border:1px solid #A5E3EE"><span style="width:32px;height:32px;border-radius:50%;background:#0E7490;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">' + esc(initialOf(S.userName)) + '</span><span style="font-size:13px;font-weight:700;color:#0B5A70">' + S.points + ' poin</span></button></div>';
+o += '<div class="row g10"><div style="position:relative;flex:1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:14px;top:15px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="search" data-i="search" value="' + esc(S.q) + '" aria-label="Cari nama tempat" placeholder="Cari nama tempat" style="width:100%;height:48px;border:1px solid #94A3B8;border-radius:14px;padding:0 14px 0 42px;font-size:15px;background:#fff"></div>';
+o += '<button type="button" data-a="go" data-v="filter" aria-label="Buka filter lokasi" style="flex:0 0 48px;width:48px;height:48px;border:0;border-radius:14px;background:#0E7490;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></div>';
+o += '<div class="chips">' + ['Semua', 'Restoran', 'Perbelanjaan', 'Wisata & rekreasi', 'Tempat ibadah'].map(function (l) {
+var sel = l === 'Semua' ? D.tk.length === 0 : (D.tk.length === 1 && D.tk[0] === l);
+return '<button type="button" class="chip" data-a="chip" data-v="' + esc(l) + '" aria-pressed="' + sel + '">' + esc(l) + '</button>';
+}).join('') + '</div></div>';
+
+var list = D.matches.slice(), note;
+if (S.tab === 'terramah') {
+list = list.filter(function (x) { return x.pctFill >= 50; }).sort(function (a, b) { return b.c.score - a.c.score || b.count - a.count; });
+note = 'Diurutkan dari skor ramah kursi roda tertinggi. Hanya tempat dengan data terisi minimal 50% yang tampil di peringkat.';
+} else if (S.tab === 'terdekat') {
+list.sort(function (a, b) { return a.p.km - b.p.km; });
+note = LIVE ? 'Urutan jarak masih contoh karena belum memakai lokasi Anda yang sebenarnya.' : 'Diurutkan dari jarak terdekat dengan lokasi Anda.';
+} else {
+list.sort(function (a, b) { return a.p.days - b.p.days; });
+note = 'Diurutkan dari data yang paling baru diperbarui.';
+}
+o += '<div class="col g10" style="padding:16px 20px 0">' + seg([['terramah', 'Terramah'], ['terdekat', 'Terdekat'], ['baru', 'Baru diperbarui']], S.tab, 'tab') + '<p class="muted small" style="line-height:1.4">' + note + '</p><p class="muted small" style="line-height:1.4">' + (LIVE ? 'Skor dihitung dari ulasan pengguna. Gambar adalah ilustrasi.' : 'Skor, rating, dan ulasan di prototipe ini hanya data contoh, bukan penilaian sebenarnya. Gambar adalah ilustrasi.') + '</p></div>';
+o += '<div class="col g12" style="padding:12px 20px 28px">';
+if (list.length === 0) o += '<div class="card" style="text-align:center;padding:28px 20px"><div style="font-size:16px;font-weight:700">Belum ada tempat yang cocok</div><div class="muted" style="font-size:13px;line-height:1.5;margin-top:6px">Coba ubah kata kunci atau longgarkan filter. Anda juga bisa menambahkan tempat baru.</div><button type="button" class="btn" data-a="goTambah" style="margin-top:14px">Tambahkan tempat baru</button></div>';
+list.slice(0, S.limit).forEach(function (x, i) {
+var extra = S.tab === 'terramah' ? 'Data ' + x.c.answered + ' dari ' + x.c.total + ' aspek' : S.tab === 'terdekat' ? fmt(x.p.km) + ' km dari Anda' : 'Diperbarui ' + x.p.days + ' hari lalu';
+o += '<button type="button" class="place" data-a="openPlace" data-v="' + x.p.id + '"><span class="thumb"><span class="im">' + art(x.p, 't') + '</span><span class="rank">' + (i + 1) + '</span></span><span class="col" style="flex:1;min-width:0;gap:5px"><span style="font-size:16px;font-weight:700;line-height:1.25">' + esc(x.p.name) + '</span><span class="muted" style="font-size:12px;line-height:1.4"><b style="color:#0B5A70">' + x.p.type + '</b> · ' + esc(x.p.sub) + ' · ' + esc(x.p.address || x.p.city) + '</span>' + (x.count === 0 ? '<span class="muted small">Belum ada ulasan</span>' : '<span class="row g6">' + stars(Math.round(x.rating), 14) + '<b style="font-size:13px">' + fmt(x.rating) + '</b><span class="muted small">(' + x.count + ' ulasan)</span></span>') + '<span class="row g8" style="margin-top:2px">' + (x.c.answered === 0 ? '<span class="pill n">Belum dinilai</span>' : '<span class="pill ' + scoreCls(x.c.score) + '">' + x.c.score + '% ramah</span>') + (x.p.isNew ? '<span class="pill b">Baru</span>' : '') + '<span class="muted" style="font-size:11.5px">' + extra + '</span></span></span></button>';
+});
+if (list.length > S.limit) o += '<button type="button" class="btn sec sm" data-a="more">Tampilkan lebih banyak (' + (list.length - S.limit) + ' lagi)</button>';
+o += '<button type="button" data-a="goTambah" style="min-height:56px;border:1.5px dashed #0E7490;border-radius:16px;background:#F0FDFF;display:flex;align-items:center;justify-content:center;font-size:14px;color:#0B5A70;font-weight:700;text-align:center;padding:8px">+ Tempat belum ada? Tambahkan tempat baru</button></div>';
+return o;
+}
+
+function vFilter(D) {
+function multi(title, labels, key) {
+return '<div class="col g10"><span style="font-size:14px;font-weight:700">' + title + '</span><div class="chips wrap">' + labels.map(function (l) {
+return '<button type="button" class="chip lg" data-a="toggle" data-k="' + key + '" data-v="' + esc(l) + '" aria-pressed="' + (!!S[key][l]) + '">' + esc(l) + '</button>';
+}).join('') + '</div></div>';
+}
+function single(title, opts, key) {
+return '<div class="col g10"><span style="font-size:14px;font-weight:700">' + title + '</span><div class="chips wrap">' + opts.map(function (o) {
+return '<button type="button" class="chip lg" data-a="setf" data-k="' + key + '" data-v="' + o[1] + '" aria-pressed="' + (S[key] === o[1]) + '">' + o[0] + '</button>';
+}).join('') + '</div></div>';
+}
+var o = '<div class="hdr" style="justify-content:space-between;padding:14px 12px 14px 8px"><button type="button" class="icon-btn" data-a="go" data-v="beranda" aria-label="Tutup filter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1 style="font-size:17px">Filter lokasi</h1><button type="button" data-a="resetFilter" style="min-width:44px;height:44px;border:0;background:transparent;color:#0B5A70;font-size:14px;font-weight:700">Reset</button></div>';
+o += '<div class="col" style="gap:22px;padding:18px 20px;background:#fff;min-height:calc(100vh - 140px)">';
+o += multi('Tipe tempat', ['Restoran', 'Perbelanjaan', 'Wisata & rekreasi', 'Tempat ibadah'], 'types');
+o += multi('Wilayah', ['Jakarta Pusat', 'Jakarta Utara', 'Jakarta Barat', 'Jakarta Selatan', 'Jakarta Timur', 'Kepulauan Seribu', 'Tangerang', 'Depok', 'Bekasi', 'Bogor'], 'cities');
+o += single('Rating minimal', [['Semua', 0], ['3 ke atas', 3], ['4 ke atas', 4], ['4,5 ke atas', 4.5]], 'minRating');
+o += single('Kelengkapan data minimal', [['Semua', 0], ['50%', 50], ['80%', 80], ['100%', 100]], 'minFill');
+o += '<div class="col g8"><div class="row" style="justify-content:space-between;align-items:baseline"><label for="skor" style="font-size:14px;font-weight:700">Skor ramah kursi roda minimal</label><b id="scoreVal" style="font-size:14px;color:#0B5A70">' + S.minScore + '%</b></div><input id="skor" data-i="score" type="range" min="0" max="100" value="' + S.minScore + '" style="width:100%;accent-color:#0E7490;height:28px;margin:0"></div></div>';
+o += '<div style="position:sticky;bottom:0;padding:14px 20px 20px;background:#fff;border-top:1px solid #E2E8F0"><button type="button" class="btn" id="matchBtn" data-a="go" data-v="beranda">Tampilkan ' + D.matches.length + ' tempat</button></div>';
+return o;
+}
+
+function vDetail(D) {
+var x = D.computed.filter(function (c) { return c.p.id === S.placeId; })[0];
+var P = x.p;
+var bars = x.count === 0 ? [0, 0, 0, 0, 0] : x.rating >= 4.5 ? [72, 18, 6, 3, 1] : x.rating >= 4 ? [50, 30, 12, 5, 3] : [30, 25, 25, 12, 8];
+var o = (S.toast ? '<div class="alert ok" role="status" style="border-radius:0">' + esc(S.toast) + '</div>' : '') + '<div style="position:relative;height:170px;background:#DDE3EA;overflow:hidden">' + art(P, 'h') + '<span class="pill n" style="position:absolute;left:16px;bottom:34px;background:rgba(255,255,255,.9)">Gambar ilustrasi · ' + esc(P.city) + '</span><button type="button" data-a="go" data-v="beranda" aria-label="Kembali ke beranda" style="position:absolute;left:16px;top:16px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(15,23,42,.25)">' + ICON_BACK + '</button></div>';
+o += '<div class="col g14" style="margin-top:-22px;background:#fff;border-radius:24px 24px 0 0;padding:22px 20px 16px;position:relative"><div class="col g8"><h1 style="font-size:24px;line-height:1.2;font-weight:700">' + esc(P.name) + '</h1><div class="row g8"><span class="pill b">' + P.type + '</span><span class="pill n">' + esc(P.sub) + '</span>' + (P.isNew ? '<span class="pill a">' + (P.status === 'verified' ? 'Terverifikasi' : 'Menunggu verifikasi') + '</span>' : '<span class="muted small">Diperbarui ' + P.days + ' hari lalu</span>') + '</div><span style="font-size:13.5px;line-height:1.45;color:#334155">' + esc(P.address || ('Wilayah ' + P.city)) + '</span><span class="muted" style="font-size:12px">Kode tempat ' + P.code + (P.isNew ? ' · ditambahkan oleh pengguna' : '') + (P.address ? '' : ' · alamat lengkap belum ada di master data') + '</span></div><button type="button" class="btn" data-a="goUlasan" style="min-height:48px;font-size:15px">Tulis ulasan</button></div>';
+o += '<div class="col g16 pad" style="padding-top:16px">';
+o += '<div class="col g12" style="background:#ECFEFF;border:1px solid #A5E3EE;border-radius:18px;padding:16px"><div class="row g14"><span style="font-size:38px;font-weight:700;line-height:1;color:#0B5A70">' + (x.c.answered === 0 ? '–' : x.c.score + '%') + '</span><div class="col" style="gap:2px"><span style="font-size:15px;font-weight:700">Skor ramah kursi roda</span><span style="font-size:12.5px;color:#334155">' + (x.c.answered === 0 ? 'Belum dinilai' : levelOf(x.c.score)) + ' · ' + x.count + ' ulasan</span></div></div><div class="col g6"><div class="row small" style="justify-content:space-between;color:#334155"><span>Kelengkapan data</span><b>' + x.c.answered + ' dari ' + x.c.total + ' aspek</b></div><div class="bar" style="background:#CFE9EF"><div style="width:' + Math.round(x.pctFill) + '%;background:#0E7490"></div></div></div><span class="muted small" style="line-height:1.45">Dihitung dari jawaban para pengulas dan bobot tiap aspek. Makin banyak ulasan, makin akurat. ' + (LIVE ? '' : 'Angka di prototipe ini adalah data contoh.') + '</span></div>';
+o += '<div class="card col g14"><span style="font-size:16px;font-weight:700">Rating dan ulasan</span><div class="row" style="gap:18px"><div class="col g4" style="flex:0 0 auto"><span style="font-size:44px;font-weight:700;line-height:1">' + (x.count === 0 ? '–' : fmt(x.rating)) + '</span>' + stars(Math.round(x.rating), 14) + '<span class="muted small">' + x.count + ' ulasan</span></div><div class="col" style="flex:1;gap:5px">' + bars.map(function (pc, i) { return '<div class="row g8"><span style="width:10px;font-size:12px;font-weight:600;color:#334155">' + (5 - i) + '</span><div class="bar" style="flex:1"><div style="width:' + pc + '%;background:#F59E0B"></div></div></div>'; }).join('') + '</div></div></div>';
+o += '<div class="card col" style="gap:4px"><span style="font-size:16px;font-weight:700;margin-bottom:6px">Kondisi aksesibilitas</span>' + x.c.lines.map(function (l) {
+var st = status(l.val);
+return '<div class="row g12" style="justify-content:space-between;padding:9px 0;border-top:1px solid #EEF2F6"><span class="col" style="gap:2px"><span style="font-size:13.5px;line-height:1.35;color:#1E293B">' + esc(l.text) + '</span><span class="muted" style="font-size:11.5px">' + (l.n > 0 ? 'dari ' + l.n + ' jawaban' : 'belum ada jawaban') + '</span></span><span class="pill ' + stCls(st) + '">' + st + '</span></div>';
+}).join('') + '</div>';
+var mine = LIVE ? (S.reviews || []) : (S.added[P.id] || []).map(function (r) { return { initial: initialOf(S.userName), name: S.userName + ' (Anda)', role: roleLabel(), n: r.n, date: 'Baru saja', text: r.text || 'Tanpa komentar tertulis.' }; });
+o += '<div class="col g12"><span style="font-size:16px;font-weight:700">Ulasan terbaru</span>' + (LIVE && !(S.reviews && S.reviews.length) ? '<div class="card muted" style="padding:14px;font-size:13px;border-radius:14px">' + (S.reviews === null ? 'Memuat ulasan...' : 'Belum ada ulasan. Jadilah yang pertama.') + '</div>' : '') + (LIVE ? mine : mine.concat(SEEDS)).map(function (r) {
+return '<div class="card col g10" style="padding:14px"><div class="row g10"><span style="width:38px;height:38px;border-radius:50%;background:#E0F2F7;color:#0B5A70;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">' + esc(r.initial) + '</span><div class="col" style="flex:1;gap:3px"><b style="font-size:14px">' + esc(r.name) + '</b><span class="pill n" style="align-self:flex-start;font-size:11.5px;font-weight:600">' + esc(r.role) + '</span></div></div><div class="row g8">' + stars(r.n, 13) + '<span class="muted small">' + r.date + '</span></div><span style="font-size:13.5px;line-height:1.5;color:#1E293B">' + esc(r.text) + '</span></div>';
+}).join('') + '</div></div>';
+return o;
+}
+
+function roleLabel() { return ROLES.filter(function (r) { return r.id === S.role; })[0].label; }
+function reviewPts() {
+var act = S.questions.filter(function (q) { return q.active; });
+var answered = act.filter(function (q) { return S.ans[q.id]; }).length;
+return { act: act, answered: answered, rate: S.rating > 0 ? 10 : 0, ans: answered * 2 };
+}
+function vUlasan(D) {
+var P = placeById(S.placeId);
+var R = reviewPts();
+var labels = ['Pilih bintang', 'Sangat buruk', 'Kurang baik', 'Cukup', 'Baik', 'Sangat baik'];
+var o = back('Tulis ulasan', 'detail') + '<div class="col g16 pad" style="padding-top:16px">';
+o += '<div class="card row g12" style="padding:12px;border-radius:16px"><div style="flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden">' + art(P, 'u') + '</div><div class="col" style="gap:2px"><b style="font-size:15px">' + esc(P.name) + '</b><span class="muted small">' + P.type + ' · ' + P.city + '</span></div></div>';
+o += '<div class="card col" style="align-items:center;gap:8px"><span style="font-size:15px;font-weight:700">Bagaimana pengalaman Anda?</span><div class="row g4">' + [1, 2, 3, 4, 5].map(function (n) {
+return '<button type="button" data-a="rate" data-v="' + n + '" aria-label="' + n + ' bintang" style="width:48px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="' + (n <= S.rating ? '#F59E0B' : '#CBD5E1') + '" aria-hidden="true">' + STAR + '</svg></button>';
+}).join('') + '</div><span style="font-size:13px;font-weight:600;color:#0B5A70">' + labels[S.rating] + '</span></div>';
+o += '<div class="card col g14"><div class="col" style="gap:2px"><span style="font-size:15px;font-weight:700">Kondisi tempat ini</span><span class="muted small">Jawab sebanyak yang Anda ketahui. Pilih Tidak tahu jika ragu.</span></div>' + R.act.map(function (q) {
+return '<div class="col g8" style="padding-top:12px;border-top:1px solid #EEF2F6"><span style="font-size:13.5px;line-height:1.4;font-weight:600">' + esc(q.text) + '</span><div class="row g6">' + ['Ya', 'Sebagian', 'Tidak', 'Tidak tahu'].map(function (c) {
+return '<button type="button" class="opt" data-a="ans" data-q="' + q.id + '" data-v="' + c + '" aria-pressed="' + (S.ans[q.id] === c) + '">' + c + '</button>';
+}).join('') + '</div></div>';
+}).join('') + '</div>';
+o += '<div class="card col g12"><label for="cerita" style="font-size:15px;font-weight:700">Ceritakan pengalaman Anda</label><div class="field"><textarea id="cerita" data-i="text" placeholder="Misalnya: kondisi pintu masuk, toilet, atau bantuan dari petugas">' + esc(S.text) + '</textarea></div></div>';
+o += '<div class="col g8" style="background:#ECFEFF;border:1px solid #A5E3EE;border-radius:18px;padding:16px"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:14px">Poin dari ulasan ini</b><b style="font-size:22px;color:#0B5A70">+' + (R.rate + R.ans) + '</b></div><div class="row" style="justify-content:space-between;font-size:12.5px;color:#334155"><span>Memberi rating</span><span>+' + R.rate + '</span></div><div class="row" style="justify-content:space-between;font-size:12.5px;color:#334155"><span>Menjawab ' + R.answered + ' pertanyaan</span><span>+' + R.ans + '</span></div></div>';
+if (S.err) o += '<div class="alert err" role="alert">Pilih rating bintang dulu sebelum mengirim ulasan.</div>';
+return o + '<button type="button" class="btn" data-a="submit">Kirim ulasan</button></div>';
+}
+
+function vProfil() {
+var pts = S.points;
+var earned = BADGES.filter(function (b) { return pts >= b[1]; });
+var next = BADGES.filter(function (b) { return pts < b[1]; })[0];
+var prev = earned.length ? earned[earned.length - 1][1] : 0;
+var pct = next ? Math.round((pts - prev) / (next[1] - prev) * 100) : 100;
+var o = back('Profil saya', 'beranda') + '<div class="col g16 pad" style="padding-top:16px">';
+if (S.toast) o += '<div class="alert ok" role="status">' + esc(S.toast) + '</div>';
+o += '<div class="row g14"><span style="flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:#0E7490;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center">' + esc(initialOf(S.userName)) + '</span><div class="col g4"><b style="font-size:20px">' + esc(S.userName) + '</b><span class="pill b" style="align-self:flex-start">' + roleLabel() + '</span></div></div>';
+o += '<div class="col g12" style="background:#0F172A;color:#fff;border-radius:20px;padding:18px"><div class="row" style="justify-content:space-between;align-items:baseline"><div class="row g6" style="align-items:baseline"><span style="font-size:36px;font-weight:700;line-height:1">' + pts + '</span><span style="font-size:14px;color:#CBD5E1">poin</span></div><b style="font-size:13px;color:#7DD3E8">Level: ' + (earned.length ? earned[earned.length - 1][0] : 'Pendatang baru') + '</b></div><div class="bar" style="background:#334155"><div style="width:' + pct + '%;background:#38BDF8"></div></div><span style="font-size:12.5px;color:#CBD5E1">' + (next ? (next[1] - pts) + ' poin lagi untuk lencana ' + next[0] : 'Semua lencana sudah terbuka') + '</span></div>';
+o += '<div class="row g10"><div class="card col" style="flex:1;gap:2px;padding:12px;border-radius:16px"><b style="font-size:22px">' + S.reviewTotal + '</b><span class="muted small">Ulasan</span></div><div class="card col" style="flex:1;gap:2px;padding:12px;border-radius:16px"><b style="font-size:22px">' + earned.length + '</b><span class="muted small">Lencana</span></div></div>';
+o += '<div class="col g10"><span style="font-size:16px;font-weight:700">Lencana</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">' + BADGES.map(function (b) {
+var e = pts >= b[1];
+return '<div class="badge' + (e ? ' on' : '') + '"><span class="bcircle">' + (e ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">' + STAR + '</svg>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>') + '</span><b style="font-size:12.5px;line-height:1.25">' + b[0] + '</b><span class="muted" style="font-size:11px">' + b[1] + ' poin' + (e ? '' : ', terkunci') + '</span></div>';
+}).join('') + '</div></div>';
+o += '<div class="col g8"><span style="font-size:16px;font-weight:700">Ulasan terakhir</span>';
+if (S.history.length === 0) o += '<div class="card muted" style="padding:14px;font-size:13px;border-radius:14px">Belum ada ulasan. Ulasan pertama langsung membuka lencana Langkah Pertama.</div>';
+o += S.history.slice(0, 4).map(function (h) { return '<div class="card row g10" style="justify-content:space-between;padding:12px 14px;border-radius:14px"><div class="col" style="gap:2px"><b style="font-size:14px;font-weight:600">' + esc(h.name) + '</b><span class="muted small">' + h.date + '</span></div><span class="pill g">+' + h.pts + ' poin</span></div>'; }).join('') + '</div>';
+return o + '<button type="button" class="btn out sm" data-a="logout">Keluar</button></div>';
+}
+
+function vAdmin(D) {
+var pend = (S.customPlaces || []).filter(function (p) { return p.status !== 'verified'; });
+var o = '<div class="adminbar col g12" style="padding:18px 20px 16px"><div class="row g10" style="justify-content:space-between"><div class="col" style="gap:2px"><span style="font-size:12px;color:#7DD3E8;font-weight:700">Panel admin</span><h1 style="font-size:20px;font-weight:700">' + esc(S.adminName) + '</h1></div><button type="button" data-a="logout" style="min-height:44px;padding:0 16px;border:1px solid #64748B;border-radius:12px;background:transparent;color:#fff;font-size:13px;font-weight:700">Keluar</button></div><button type="button" data-a="viewAsUser" style="min-height:44px;border:1px solid #7DD3E8;border-radius:12px;background:transparent;color:#7DD3E8;font-size:13.5px;font-weight:700">Lihat aplikasi sebagai pengguna</button></div>';
+o += '<div style="padding:14px 20px 0">' + seg([['q', 'Pertanyaan'], ['s', 'Aturan skor'], ['p', 'Tempat' + (pend.length ? ' (' + pend.length + ')' : '')], ['a', 'Akun admin']], S.adminTab, 'adminTab') + '</div>';
+if (S.adminTab === 'q') {
+o += '<div class="col g12" style="padding:14px 20px 28px"><p class="muted" style="font-size:12.5px;line-height:1.5">Ubah teks, bobot, atau status. Perubahan langsung dipakai di formulir ulasan dan menghitung ulang skor semua tempat.</p><div class="admin-grid col g12" style="display:grid;gap:12px">';
+o += S.questions.map(function (q, i) {
+return '<div class="col g10" style="padding:14px;border-radius:16px;background:#fff;border:1px solid ' + (q.active ? '#A5E3EE' : '#E2E8F0') + '"><div class="row g10" style="justify-content:space-between"><b style="font-size:13px;color:#0B5A70">Pertanyaan ' + (i + 1) + '</b><button type="button" class="sw" role="switch" aria-checked="' + q.active + '" data-a="qToggle" data-v="' + q.id + '" aria-label="Aktifkan pertanyaan ' + (i + 1) + '"><b style="font-size:12.5px;color:#334155">' + (q.active ? 'Aktif' : 'Nonaktif') + '</b><span class="track"><span class="knob"></span></span></button></div><div class="field"><textarea id="qt-' + q.id + '" data-i="qtext" data-v="' + q.id + '" aria-label="Teks pertanyaan ' + (i + 1) + '" style="min-height:64px">' + esc(q.text) + '</textarea></div><div class="row g10" style="justify-content:space-between"><b style="font-size:13px;font-weight:600">Bobot skor</b><div class="row g6"><button type="button" class="step" data-a="qMinus" data-v="' + q.id + '" aria-label="Kurangi bobot pertanyaan ' + (i + 1) + '">-</button><b style="min-width:32px;text-align:center;font-size:18px">' + q.w + '</b><button type="button" class="step" data-a="qPlus" data-v="' + q.id + '" aria-label="Tambah bobot pertanyaan ' + (i + 1) + '">+</button></div></div></div>';
+}).join('') + '</div><button type="button" class="btn sec sm" data-a="qAdd" style="border-style:dashed">+ Tambah pertanyaan</button></div>';
+} else if (S.adminTab === 's') {
+var ex = D.computed[0].c;
+o += '<div class="col g14" style="padding:14px 20px 28px"><div class="card col g10"><b style="font-size:16px">Aturan skor ramah kursi roda</b><div class="col g4" style="font-size:13px;line-height:1.5;color:#1E293B"><span><b>1. Nilai jawaban.</b> Ya = 1, Sebagian = 0,5, Tidak = 0. Tidak tahu diabaikan.</span><span><b>2. Nilai pertanyaan.</b> Rata-rata nilai dari semua jawaban pengulas untuk pertanyaan itu.</span><span><b>3. Skor tempat.</b> Jumlah (nilai pertanyaan × bobot) dibagi jumlah bobot pertanyaan yang sudah terjawab, dikali 100.</span><span><b>4. Kelengkapan data.</b> Pertanyaan aktif yang sudah terjawab dibagi seluruh pertanyaan aktif.</span><span><b>5. Peringkat Terramah.</b> Hanya tempat dengan kelengkapan minimal 50%. Urutan: skor tertinggi, lalu jumlah ulasan terbanyak.</span><span><b>6. Rating bintang</b> berdiri sendiri dan tidak masuk hitungan skor.</span></div><div class="row g6" style="flex-wrap:wrap;padding-top:4px"><span class="pill g">80-100 Sangat ramah</span><span class="pill a">60-79 Cukup ramah</span><span class="pill r">0-59 Kurang ramah</span></div></div>';
+o += '<div class="col g8" style="background:#ECFEFF;border:1px solid #A5E3EE;border-radius:18px;padding:16px"><b style="font-size:15px">Contoh hitungan: Plaza Indonesia</b>' + ex.lines.map(function (l) { return '<div class="row g10" style="justify-content:space-between;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#1E293B"><span style="flex:1">' + esc(l.text) + '</span><b style="flex:0 0 auto">' + (l.val === null ? 'belum terjawab' : fmt2(l.val) + ' × ' + l.w) + '</b></div>'; }).join('') + '<div style="border-top:1px solid #A5E3EE;padding-top:8px;font-size:13px;font-weight:700;color:#0B5A70">Skor = ' + fmt2(ex.num) + ' ÷ ' + ex.den + ' × 100 = ' + ex.score + '%</div></div>';
+o += '<div class="col g8"><b style="font-size:15px">Dampak pada 8 tempat teratas</b>' + D.computed.slice().sort(function (a, b) { return b.c.score - a.c.score; }).slice(0, 8).map(function (x) {
+return '<div class="card row g10" style="justify-content:space-between;padding:10px 14px;border-radius:14px"><span class="col" style="gap:2px"><b style="font-size:14px;font-weight:600">' + esc(x.p.name) + '</b><span class="muted" style="font-size:11.5px">Data ' + x.c.answered + ' dari ' + x.c.total + ' aspek' + (x.pctFill < 50 ? ' · belum masuk peringkat' : '') + '</span></span><span class="pill ' + scoreCls(x.c.score) + '">' + x.c.score + '%</span></div>';
+}).join('') + '</div></div>';
+} else if (S.adminTab === 'p') {
+o += '<div class="col g12" style="padding:14px 20px 28px"><p class="muted" style="font-size:12.5px;line-height:1.5">Tempat yang ditambahkan pengguna masuk ke sini. Setujui agar ditandai terverifikasi, atau hapus bila salah atau ganda.</p>';
+if (!S.customPlaces.length) o += '<div class="card" style="text-align:center;padding:24px"><b>Belum ada tempat baru</b><div class="muted small" style="margin-top:4px">Tempat yang ditambahkan pengguna akan muncul di sini.</div></div>';
+S.customPlaces.forEach(function (p) {
+o += '<div class="card col g10" style="padding:14px;border-radius:14px"><div class="row g10" style="justify-content:space-between;align-items:flex-start"><span class="col" style="gap:3px"><b style="font-size:15px">' + esc(p.name) + '</b><span class="muted small">' + esc(p.type) + ' · ' + esc(p.city) + '</span><span class="muted small">' + esc(p.address || 'Alamat belum diisi') + '</span><span class="muted small">Kode ' + p.code + ' · oleh ' + esc(p.by || 'pengguna') + '</span></span><span class="pill ' + (p.status === 'verified' ? 'g' : 'a') + '">' + (p.status === 'verified' ? 'Terverifikasi' : 'Menunggu') + '</span></div><div class="row g8">' + (p.status === 'verified' ? '' : '<button type="button" class="btn sm" data-a="approve" data-v="' + p.id + '">Setujui</button>') + '<button type="button" class="btn out sm" data-a="removePlace" data-v="' + p.id + '">Hapus</button></div></div>';
+});
+o += '</div>';
+} else {
+o += '<div class="col g12" style="padding:14px 20px 28px"><div style="background:#ECFEFF;border:1px solid #A5E3EE;border-radius:16px;padding:14px"><b style="font-size:14px">Cara menambah admin</b><p style="font-size:12.5px;line-height:1.5;color:#334155;margin-top:4px">Calon admin mendaftar dari halaman masuk, memilih peran Admin, lalu memasukkan kode undangan. ' + (LIVE ? 'Kode undangan ada di sheet Config (baris inviteCode) pada Google Sheets.' : 'Kode untuk prototipe ini: ADMIN-DEMO.') + '</p></div><b style="font-size:15px">Daftar admin (' + S.admins.length + ')</b>' + S.admins.map(function (a) {
+return '<div class="card row g12" style="padding:12px 14px;border-radius:14px"><span style="flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#0F172A;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center">' + esc(initialOf(a.name)) + '</span><span class="col" style="flex:1;gap:2px"><b style="font-size:14px">' + esc(a.name) + '</b><span class="muted small">' + esc(a.email) + '</span></span><span class="pill g">' + a.status + '</span></div>';
+}).join('') + (LIVE ? '' : '<button type="button" class="btn out sm" data-a="resetDemo">Atur ulang data demo</button>') + '</div>';
+}
+return o;
+}
+
+
+function vTambah() {
+var d = S.draft;
+function opts(list, cur) { return list.map(function (l) { return '<option' + (l === cur ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join(''); }
+var o = back('Tambah tempat baru', 'beranda') + '<div class="col g16 pad" style="padding-top:16px">';
+o += '<p class="muted" style="font-size:13px;line-height:1.5">Bantu teman-teman menemukan tempat yang ramah kursi roda. Cukup isi data dasar, penilaian aksesibilitas bisa ditambahkan lewat ulasan.</p>';
+if (S.addErr) o += '<div class="alert err" role="alert">Nama tempat wajib diisi.</div>';
+o += '<div class="card col g12"><label class="field">Nama tempat<input type="text" id="addName" data-i="addName" value="' + esc(d.name) + '" placeholder="Contoh: Kafe Sudut Taman" autocomplete="off"></label>';
+o += '<label class="field">Tipe tempat<select id="addType" data-i="addType">' + opts(['Restoran', 'Perbelanjaan', 'Wisata & rekreasi', 'Tempat ibadah'], d.type) + '</select></label>';
+o += '<label class="field">Wilayah<select id="addCity" data-i="addCity">' + opts(Object.keys(PAL), d.city) + '</select></label>';
+o += '<label class="field">Alamat (boleh dikosongkan)<input type="text" id="addAddr" data-i="addAddr" value="' + esc(d.addr) + '" placeholder="Nama jalan dan nomor" autocomplete="off"></label></div>';
+o += '<button type="button" class="btn" data-a="addPlace"' + (S.busy ? ' disabled' : '') + '>Simpan tempat</button><button type="button" class="btn out" data-a="go" data-v="beranda">Batal</button></div>';
+return o;
+}
+
+/* ---------- render ---------- */
+var lastKey = '';
+function render() {
+var ae = document.activeElement;
+var fid = ae && ae.id ? ae.id : '';
+var ss = null, se = null;
+try { ss = ae.selectionStart; se = ae.selectionEnd; } catch (e) {}
+var y = window.scrollY;
+var D = derive();
+var html = '';
+switch (S.screen) {
+case 'masuk': html = vMasuk(); break;
+case 'memuat': html = vMemuat(); break;
+case 'beranda': html = vBeranda(D); break;
+case 'filter': html = vFilter(D); break;
+case 'detail': html = vDetail(D); break;
+case 'ulasan': html = vUlasan(D); break;
+case 'tambah': html = vTambah(); break;
+case 'profil': html = vProfil(); break;
+case 'admin': html = vAdmin(D); break;
+}
+app.innerHTML = '<main class="shell' + (S.screen === 'admin' ? ' wide' : '') + '">' + (S.netErr ? '<div class="alert err" role="alert" style="border-radius:0;display:flex;gap:8px;align-items:center;justify-content:space-between"><span>' + esc(S.netErr) + '</span><button type="button" data-a="dismissErr" style="min-height:44px;border:0;background:transparent;font-weight:700;color:#7F1D1D">Tutup</button></div>' : '') + html + '</main>';
+var key = S.screen + '|' + S.adminTab + '|' + S.authMode;
+window.scrollTo(0, key === lastKey ? y : 0);
+lastKey = key;
+if (fid) {
+var el = document.getElementById(fid);
+if (el) { el.focus(); try { if (ss !== null) el.setSelectionRange(ss, se); } catch (e) {} }
+}
+save();
+}
+function set(o) { Object.assign(S, o); render(); }
+function updQ(id, patch) { set({ questions: S.questions.map(function (q) { return q.id === id ? Object.assign({}, q, patch) : q; }) }); queueSaveQ(); }
+function qById(id) { return S.questions.filter(function (q) { return q.id === id; })[0]; }
+
+function applyUser(u, hist) {
+S.userName = u.name; S.role = u.role; S.points = u.points; S.reviewTotal = u.reviewTotal;
+S.history = (hist || []).map(function (h) { return { name: h.name, date: relTime(h.at), pts: h.pts }; });
+}
+function applyBoot(d) {
+PLACES = d.places.filter(function (p) { return !p.isNew; });
+S.customPlaces = d.places.filter(function (p) { return p.isNew; });
+S.questions = d.questions; S.votes = d.votes;
+var ad = {};
+Object.keys(d.added).forEach(function (k) { ad[k] = d.added[k].map(function (n) { return { n: n, text: '' }; }); });
+S.added = ad;
+S.nextQ = d.questions.reduce(function (m, q) { return Math.max(m, parseInt(q.id.slice(1), 10) + 1); }, 0);
+}
+function refresh(cb) {
+apiGet('bootstrap').then(function (j) { applyBoot(j.data); if (cb) cb(); render(); }).catch(fail);
+}
+function fail(e) { S.busy = false; S.netErr = (e && e.message) || 'Terjadi gangguan jaringan. Coba lagi.'; render(); }
+function call(action, payload, ok, errKey) {
+S.busy = true; S.netErr = ''; S.authMsg = ''; render();
+api(action, payload).then(function (r) { S.busy = false; ok(r); }).catch(function (e) {
+S.busy = false;
+if (e && e.code === 'auth' && TOKEN) { setToken(''); S.session = null; S.screen = 'masuk'; S.authMsg = 'Sesi berakhir. Silakan masuk lagi.'; render(); return; }
+if (errKey) { S[errKey] = e.message; render(); } else fail(e);
+});
+}
+function begin(user, hist) {
+applyUser(user, hist);
+var adm = user.role === 'admin';
+if (adm) S.adminName = user.name;
+S.pass = ''; S.session = adm ? 'admin' : 'user'; S.screen = adm ? 'admin' : 'beranda'; S.adminTab = 'q'; S.toast = '';
+render();
+if (adm) loadAdmins();
+}
+function enter(r) { setToken(r.token); begin(r.user, r.history); refresh(); }
+function loadAdmins() { api('admins').then(function (r) { S.admins = r.admins; render(); }).catch(fail); }
+function loadReviews(id) {
+api('reviews', { placeId: id }).then(function (r) {
+if (S.placeId !== id) return;
+S.reviews = r.reviews.map(function (x) { return { initial: initialOf(x.name), name: x.name + (x.mine ? ' (Anda)' : ''), role: x.role, n: x.rating, date: relTime(x.at), text: x.text || 'Tanpa komentar tertulis.' }; });
+render();
+}).catch(function () { if (S.placeId === id) { S.reviews = []; render(); } });
+}
+function boot() {
+apiGet('bootstrap').then(function (j) {
+applyBoot(j.data);
+if (!TOKEN) { S.screen = 'masuk'; render(); return; }
+return api('me').then(function (r) { begin(r.user, r.history); }, function (e) {
+if (e && e.code === 'auth') setToken('');
+S.screen = 'masuk'; render();
+});
+}).catch(function (e) { S.bootErr = e.message; S.screen = 'memuat'; render(); });
+}
+var qTimer = null;
+function queueSaveQ() {
+if (!LIVE) return;
+clearTimeout(qTimer);
+qTimer = setTimeout(function () {
+api('saveQuestions', { questions: S.questions }).catch(function (e) { S.netErr = 'Perubahan pertanyaan belum tersimpan: ' + e.message; render(); });
+}, 700);
+}
+function vMemuat() {
+return '<div class="col g16" style="padding:80px 24px;align-items:center;text-align:center;background:#fff;min-height:100vh">' + logo() + (S.bootErr ? '<div class="alert err" role="alert">' + esc(S.bootErr) + '</div><button type="button" class="btn" data-a="retry">Coba lagi</button>' : '<p class="muted" style="font-size:14px" role="status">Memuat data tempat...</p>') + '</div>';
+}
+
+var A = {
+authMode: function (d) { set({ authMode: d.v, authErr: false, authMsg: '' }); },
+role: function (d) { set({ role: d.v, authErr: false, authMsg: '' }); },
+dismissErr: function () { set({ netErr: '' }); },
+retry: function () { S.bootErr = ''; render(); boot(); },
+login: function () {
+var em = S.email.trim();
+if (!em || !S.pass) { set({ authMsg: 'Isi email dan kata sandi.' }); return; }
+call('login', { email: em, password: S.pass }, enter, 'authMsg');
+},
+loginUser: function () { set({ session: 'user', screen: 'beranda', role: 'pengguna', userName: 'Rahma', points: 135, reviewTotal: 11, history: freshData().history, toast: '' }); },
+demoAdmin: function () { set({ session: 'admin', screen: 'admin', adminName: 'Admin Demo', adminTab: 'q' }); },
+register: function () {
+if (LIVE) {
+var nm = S.regName.trim(), em = S.email.trim();
+if (nm.length < 2) { set({ authMsg: 'Nama lengkap wajib diisi.' }); return; }
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { set({ authMsg: 'Format email belum benar.' }); return; }
+if (S.pass.length < 8) { set({ authMsg: 'Kata sandi minimal 8 karakter.' }); return; }
+call('register', { name: nm, email: em, password: S.pass, role: S.role, code: S.code }, enter, 'authMsg');
+return;
+}
+if (S.role === 'admin') {
+if (S.code.trim().toUpperCase() !== 'ADMIN-DEMO') { set({ authErr: true }); return; }
+var nm2 = S.regName.trim() || 'Admin Baru';
+set({ session: 'admin', screen: 'admin', adminName: nm2, adminTab: 'a', admins: S.admins.concat([{ name: nm2, email: 'admin.baru@sejalan.demo', status: 'Baru' }]) });
+} else {
+set({ session: 'user', screen: 'beranda', userName: S.regName.trim() || 'Pengguna baru', points: 0, reviewTotal: 0, history: [], toast: '' });
+}
+},
+logout: function () { setToken(''); set({ session: null, screen: 'masuk', authMode: 'masuk', toast: '', authErr: false, authMsg: '', email: '', pass: '' }); },
+viewAsUser: function () { set({ screen: 'beranda', userName: LIVE ? S.userName : 'Pengguna demo', role: LIVE ? S.role : 'pengguna' }); },
+go: function (d) { set({ screen: d.v, toast: '' }); if (LIVE && d.v === 'detail') loadReviews(S.placeId); },
+goTambah: function () { set({ screen: 'tambah', addErr: false, toast: '', draft: { name: S.q || '', type: 'Restoran', city: 'Jakarta Pusat', addr: '' } }); },
+addPlace: function () {
+var d = S.draft, nm = d.name.trim();
+if (!nm) { set({ addErr: true }); return; }
+if (LIVE) {
+call('addPlace', { name: nm, type: d.type, city: d.city, address: d.addr.trim() }, function (r) {
+refresh(function () { S.placeId = r.place.id; S.screen = 'detail'; S.q = ''; S.reviews = []; S.toast = 'Tempat ditambahkan. Jadilah yang pertama menulis ulasannya agar skornya terisi.'; });
+});
+return;
+}
+var id = S.nextPid;
+var p = { id: id, code: 'BARU-' + String(id).padStart(4, '0'), name: nm, type: d.type, sub: d.type === 'Restoran' ? 'Restoran' : d.type === 'Perbelanjaan' ? 'Pusat belanja' : d.type === 'Tempat ibadah' ? 'Tempat ibadah' : 'Wisata', city: d.city, address: d.addr.trim(), rating: 0, count: 0, km: 5, days: 0, isNew: true, status: 'pending', by: S.userName };
+set({ customPlaces: S.customPlaces.concat([p]), nextPid: id + 1, placeId: id, screen: 'detail', q: '', toast: 'Tempat ditambahkan. Jadilah yang pertama menulis ulasannya agar skornya terisi.' });
+},
+approve: function (d) {
+if (LIVE) { call('approvePlace', { id: Number(d.v) }, function () { refresh(); }); return; }
+set({ customPlaces: S.customPlaces.map(function (p) { return String(p.id) === d.v ? Object.assign({}, p, { status: 'verified' }) : p; }) });
+},
+removePlace: function (d) {
+if (LIVE) {
+if (!window.confirm('Hapus tempat ini beserta ulasannya? Tindakan ini tidak bisa dibatalkan.')) return;
+call('removePlace', { id: Number(d.v) }, function () { refresh(); });
+return;
+}
+set({ customPlaces: S.customPlaces.filter(function (p) { return String(p.id) !== d.v; }) });
+},
+goUlasan: function () { set({ screen: 'ulasan', rating: 0, ans: {}, text: '', err: false }); },
+openPlace: function (d) { set({ screen: 'detail', placeId: Number(d.v), reviews: null }); if (LIVE) loadReviews(Number(d.v)); },
+chip: function (d) { var t = {}; if (d.v !== 'Semua') t[d.v] = true; set({ types: t, limit: 10 }); },
+tab: function (d) { set({ tab: d.v, limit: 10 }); },
+more: function () { set({ limit: S.limit + 10 }); },
+adminTab: function (d) { set({ adminTab: d.v }); if (LIVE && d.v === 'a') loadAdmins(); },
+toggle: function (d) { var o = Object.assign({}, S[d.k]); o[d.v] = !o[d.v]; var p = {}; p[d.k] = o; p.limit = 10; set(p); },
+setf: function (d) { var p = {}; p[d.k] = Number(d.v); p.limit = 10; set(p); },
+resetFilter: function () { set({ types: {}, cities: {}, minFill: 0, minRating: 0, minScore: 0, limit: 10 }); },
+rate: function (d) { set({ rating: Number(d.v), err: false }); },
+ans: function (d) { var o = Object.assign({}, S.ans); o[d.q] = d.v; set({ ans: o }); },
+submit: function () {
+if (S.rating === 0) { set({ err: true }); return; }
+if (LIVE) {
+call('submitReview', { placeId: S.placeId, rating: S.rating, text: S.text, answers: S.ans }, function (r) {
+var before = r.user.points - r.gain;
+refresh(function () {
+var P = placeById(S.placeId);
+var newScore = calc(S.placeId, S.votes, S.questions).score;
+var crossed = BADGES.filter(function (b) { return before < b[1] && r.user.points >= b[1]; });
+applyUser(r.user, r.history);
+S.screen = 'profil';
+S.toast = 'Ulasan terkirim, +' + r.gain + ' poin. Skor ' + P.name + ' kini ' + newScore + '%.' + (crossed.length ? ' Lencana baru: ' + crossed[crossed.length - 1][0] + '!' : '');
+});
+});
+return;
+}
+var R = reviewPts();
+var gain = R.rate + R.ans;
+var newPts = S.points + gain;
+var crossed = BADGES.filter(function (b) { return S.points < b[1] && newPts >= b[1]; });
+var P = placeById(S.placeId);
+var pv = Object.assign({}, S.votes[S.placeId] || {});
+R.act.forEach(function (q) {
+var a = S.ans[q.id];
+var idx = a === 'Ya' ? 0 : a === 'Sebagian' ? 1 : a === 'Tidak' ? 2 : -1;
+if (idx >= 0) { var v = (pv[q.id] || [0, 0, 0]).slice(); v[idx] += 1; pv[q.id] = v; }
+});
+var nv = Object.assign({}, S.votes); nv[S.placeId] = pv;
+var newScore = calc(S.placeId, nv, S.questions).score;
+var add = Object.assign({}, S.added); add[S.placeId] = (S.added[S.placeId] || []).concat([{ n: S.rating, text: S.text }]);
+set({
+points: newPts, reviewTotal: S.reviewTotal + 1, added: add, votes: nv, screen: 'profil',
+toast: 'Ulasan terkirim, +' + gain + ' poin. Skor ' + P.name + ' kini ' + newScore + '%.' + (crossed.length ? ' Lencana baru: ' + crossed[crossed.length - 1][0] + '!' : ''),
+history: [{ name: P.name, date: 'Baru saja', pts: gain }].concat(S.history)
+});
+},
+qToggle: function (d) { updQ(d.v, { active: !qById(d.v).active }); },
+qMinus: function (d) { updQ(d.v, { w: Math.max(1, qById(d.v).w - 1) }); },
+qPlus: function (d) { updQ(d.v, { w: Math.min(5, qById(d.v).w + 1) }); },
+qAdd: function () { set({ questions: S.questions.concat([{ id: 'q' + S.nextQ, text: 'Pertanyaan baru: tulis teks pertanyaan di sini?', w: 3, active: true }]), nextQ: S.nextQ + 1 }); queueSaveQ(); },
+resetDemo: function () {
+if (LIVE) return;
+try { localStorage.removeItem(KEY); } catch (e) {}
+set(Object.assign({ screen: 'masuk', session: null, authMode: 'masuk', q: '', types: {}, cities: {}, minFill: 0, minRating: 0, minScore: 0, tab: 'terramah', adminTab: 'q', regName: '', code: '', authErr: false, toast: '' }, freshData()));
+}
+};
+
+
+document.addEventListener('click', function (e) {
+var el = e.target.closest('[data-a]');
+if (!el || !A[el.dataset.a]) return;
+A[el.dataset.a](el.dataset);
+});
+document.addEventListener('input', function (e) {
+var el = e.target;
+var i = el.dataset ? el.dataset.i : null;
+if (!i) return;
+if (i === 'search') { S.q = el.value; S.limit = 10; render(); }
+else if (i === 'regName') { S.regName = el.value; save(); }
+else if (i === 'email') { S.email = el.value; }
+else if (i === 'pass') { S.pass = el.value; }
+else if (i === 'code') { S.code = el.value; if (S.authErr) { S.authErr = false; render(); } }
+else if (i === 'text') { S.text = el.value; }
+else if (i === 'addName') { S.draft.name = el.value; if (S.addErr) { S.addErr = false; render(); } }
+else if (i === 'addAddr') { S.draft.addr = el.value; }
+else if (i === 'addType') { S.draft.type = el.value; }
+else if (i === 'addCity') { S.draft.city = el.value; }
+else if (i === 'qtext') { var q = qById(el.dataset.v); if (q) { q.text = el.value; save(); queueSaveQ(); } }
+else if (i === 'score') {
+S.minScore = Number(el.value);
+var sv = document.getElementById('scoreVal'); if (sv) sv.textContent = S.minScore + '%';
+var mb = document.getElementById('matchBtn'); if (mb) mb.textContent = 'Tampilkan ' + derive().matches.length + ' tempat';
+}
+});
+
+document.addEventListener('keydown', function (e) {
+var t = e.target;
+if (LIVE && e.key === 'Enter' && S.authMode === 'masuk' && S.screen === 'masuk' && t && t.dataset && (t.dataset.i === 'email' || t.dataset.i === 'pass')) { e.preventDefault(); A.login(); }
+});
+render();
+if (LIVE) boot();
+})();
+</script>
+</body>
+</html>
